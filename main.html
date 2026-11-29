@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 
-<body>
+<body id="top"> <!--Brevin: made it so when you press the logo or home button it scrolls back to the top-->
   <!--Christian Torres Work starts here-->
   <nav class="navbar">
     <div class="navbar-container">
@@ -49,7 +49,7 @@
     </section>
 
     <!-- Side-by-Side Featured Movie Spotlight Grid (Inception, La La Land, Interstellar) -->
-    <div class="featured-grid">
+    <div id="featured-section" class="featured-grid"> <!-- Brevin:fixed it so when clicked it jumps to featured cards -->
       <section class="featured-movie-card">
         <div class="featured-poster">
           <img src="https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_SX300.jpg" alt="Inception Movie Poster">
@@ -184,8 +184,9 @@
         </div>
 
             <button type="submit">Save to Watchlist</button>
-        </form>
-    </div>
+  </form>
+</section>
+</main>
   
     <!-- JavaScript files grouped at the bottom for better performance -->
     <script src="movie.js"></script>
