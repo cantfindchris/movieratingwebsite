@@ -4,7 +4,7 @@
    - Christian Torres: Top navigation bar layout, logo, profile container, & menu
    - Esperanza Baquedano: Netflix red & black theme, side-by-side featured movie
      spotlight boxes, Add to Watchlist form card, status/genre filters, & poster grid
-   - Brevin Kyei-Nimakoh: Made the add to watchlist work and some navbar link fixes
+   - Brevin Kyei-Nimakoh: Made the add to watchlist work and some navbar link fixes and fixed the blue underlines
    ========================================================================== */
 
 /*Christian Torres Work starts here*/
@@ -48,6 +48,7 @@
   color: #DC1C13;
   letter-spacing: 0.5px;
   margin-left: 120px;
+  text-decoration: none;
 }
 
 .menu-container {
