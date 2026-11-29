@@ -186,6 +186,28 @@
             <button type="submit">Save to Watchlist</button>
   </form>
 </section>
+<!-- Brevin: fixed filter buttons and the watchedd buttons -->
+    <section class="filter-controls">
+      <div class="status-tabs">
+        <button type="button" class="filter-tab active" data-status="all">All Movies</button>
+        <button type="button" class="filter-tab" data-status="want-to-watch">Want to Watch</button>
+        <button type="button" class="filter-tab" data-status="watched">Watched</button>
+      </div>
+
+      <div class="genre-filter-box">
+        <label for="genreFilter">Filter by Genre:</label>
+        <select id="genreFilter">
+          <option value="all">All Genres</option>
+          <option value="Action">Action</option>
+          <option value="Sci-Fi">Sci-Fi</option>
+          <option value="Drama">Drama</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Horror">Horror</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="movie-grid" class="movie-grid"></div>
 </main>
   
     <!-- JavaScript files grouped at the bottom for better performance -->
