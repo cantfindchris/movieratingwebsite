@@ -1,1 +1,1 @@
-movie movie and more movie
+recommedations, search bar, trending movies, api key kaggle 
