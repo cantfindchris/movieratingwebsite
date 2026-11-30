@@ -172,7 +172,7 @@
   font-weight: 800;
   letter-spacing: -0.5px;
 }
-
+  /*Timothy */
 .hero-header p {
   color: var(--text-secondary);
   font-size: 0.95rem;
@@ -239,7 +239,7 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
-
+/*Angel */
 .badge-dark {
   background-color: #262630;
   color: var(--text-secondary);
@@ -531,4 +531,3 @@
   background-color: var(--netflix-red);
   border-color: var(--netflix-red);
 }
-/*Esperanza Baquedano Work ends here*/
