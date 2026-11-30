@@ -1,13 +1,15 @@
-/* ==========================================================================
-   CSIT 337 Internet Computing - Midterm Project (style.css)
-   Group Contributions:
-   - Christian Torres: Top navigation bar layout, logo, profile container, & menu
-   - Esperanza Baquedano: Netflix red & black theme, side-by-side featured movie
-     spotlight boxes, A  dd to Watchlist form card, status/genre filters, & poster grid
-   - Brevin Kyei-Nimakoh: Made the add to watchlist work and some navbar link fixes and fixed the blue underlines
-   ========================================================================== */
+/*
+  Team Contributions - CSIT 337 Midterm Project:
+  - Christian Torres: Top navbar layout, logo, menu items, and profile/toggle area
+  - Esperanza Baquedano: Red/black theme, featured movie cards, watchlist form, filters, and poster grid
+  - Brevin Kyei-Nimakoh: Watchlist add logic, navbar link fixes, and link underline cleanup
+  - Timothy: Hero header supporting text styling
+  - Angel: Secondary badge/tag styling
+  - Edward: Styled the interactive star ratings and watchlist card buttons
+*/
 
-/*Christian Torres Work starts here*/
+/* Christian Torres Work starts here */
+
 .navbar {
   width: 100%;
   height: auto;
@@ -75,7 +77,8 @@
 .menu-list-item:hover {
   color: #e50914;
 }
-/*Brevin: made it so the buttons dont have the blue underline */
+
+/* Brevin: made it so the buttons dont have the blue underline */
 .menu-list-item a {
   color: hwb(221 78% 3%);
   text-decoration: none;
@@ -119,9 +122,11 @@
 .fa-solid.fa-angle-down {
   color: #e50914;
 }
-/*Christian Torres Work Ends here*/
 
-/*Esperanza Baquedano Work starts here*/
+/* Christian Torres Work Ends here */
+
+
+/* Esperanza Baquedano Work starts here */
 :root {
   --bg-main: #0d0d0f;
   --bg-card: #18181c;
@@ -134,13 +139,14 @@
   --star-gold: #f5c518;
 }
 
+/* Esperanza: Reset default margins/padding and include borders in element sizing */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
- body {
+body {
   background-color: #0d0d0f;
   background-image: 
     radial-gradient(circle at top center, rgba(229, 9, 20, 0.28) 0%, rgba(120, 4, 10, 0.12) 40%, transparent 75%),
@@ -153,14 +159,14 @@
   padding-bottom: 4rem;
 }
 
-/* Main Content Wrapper */
+/* Esperanza: Main Content Wrapper */
 .main-content {
   max-width: 1240px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
 }
 
-/* Hero Section Title */
+/* Esperanza: Hero Section Title */
 .hero-header {
   margin-bottom: 2rem;
   border-left: 4px solid var(--netflix-red);
@@ -172,13 +178,15 @@
   font-weight: 800;
   letter-spacing: -0.5px;
 }
-  /*Timothy */
+
+/* Timothy works here: styled hero header supporting text */
 .hero-header p {
   color: var(--text-secondary);
   font-size: 0.95rem;
 }
+/* Timothy work ends here */
 
-/* Side-by-Side Featured Movies Grid (Inception, La La Land, Interstellar) */
+/* Esperanza: Side-by-Side Featured Movies Grid (Inception, La La Land, Interstellar) */
 .featured-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -186,7 +194,7 @@
   margin-bottom: 2.5rem;
 }
 
-/* Boxed Card Around Each Featured Movie */
+/* Esperanza: Boxed Card Around Each Featured Movie */
 .featured-movie-card {
   display: flex;
   flex-direction: column;
@@ -222,7 +230,7 @@
   gap: 0.7rem;
 }
 
-/* Genre, Year & Featured Badges inside each movie box */
+/* Esperanza: Genre, Year & Featured Badges inside each movie box */
 .featured-badges {
   display: flex;
   flex-wrap: wrap;
@@ -239,7 +247,8 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
-/*Angel */
+
+/* Angel works here: secondary badge and tag styling */
 .badge-dark {
   background-color: #262630;
   color: var(--text-secondary);
@@ -249,6 +258,7 @@
   padding: 0.22rem 0.6rem;
   border-radius: 5px;
 }
+/* Angel work ends here */
 
 .featured-details h2 {
   font-size: 1.45rem;
@@ -268,7 +278,7 @@
   line-height: 1.55;
 }
 
-/* Featured Card Rating & Quick-Add Button Footer */
+/* Esperanza: Featured Card Rating & Quick-Add Button Footer */
 .featured-footer {
   display: flex;
   justify-content: space-between;
@@ -316,7 +326,7 @@
   box-shadow: 0 6px 16px var(--netflix-red-glow);
 }
 
-/* Sleek Dark Form Card ("Add to Watchlist") */
+/* Esperanza: Sleek Dark Form Card ("Add to Watchlist") */
 .review-container {
   background: linear-gradient(145deg, #1b1b20, #131317);
   border: 1px solid var(--border-subtle);
@@ -393,7 +403,7 @@
   box-shadow: 0 6px 18px var(--netflix-red-glow);
 }
 
-/* Watchlist Status & Genre Filter Controls */
+/* Esperanza: Watchlist Status & Genre Filter Controls */
 .filter-controls {
   display: flex;
   justify-content: space-between;
@@ -450,7 +460,7 @@
   min-width: 155px;
 }
 
-/* Dynamic User Watchlist Movie Cards Grid */
+/* Esperanza: Dynamic User Watchlist Movie Cards Grid */
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -497,8 +507,9 @@
   font-size: 0.85rem;
   color: var(--text-secondary);
 }
+/* Esperanza Baquedano Work ends here */
 
-/* Interactive Gold Star Ratings */
+/* Edward works here: interactive gold star ratings and watchlist card buttons */
 .stars {
   font-size: 1.35rem;
   cursor: pointer;
@@ -531,3 +542,4 @@
   background-color: var(--netflix-red);
   border-color: var(--netflix-red);
 }
+/* Edward work ends here */

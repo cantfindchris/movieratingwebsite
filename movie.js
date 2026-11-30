@@ -1,13 +1,22 @@
-const API_KEY = 'YOUR_TMDB_API_KEY'; // Brevin: added BASE_URL because it was throwing an error when running
-const BASE_URL = 'https://api.themoviedb.org/3/';
+/*
+  Team Contributions - CSIT 337 Midterm Project (movie.js):
+  - Esperanza Baquedano: Sample movie data, localStorage persistence, card rendering, genre/status filtering, & form handling
+  - Brevin Kyei-Nimakoh: BASE_URL fix, quickAddMovie button logic, & watchlist add fixes
+  - Timothy: TMDB API fetch setup and fallback error handling
+  - Angel: Status toggle logic ("Want to Watch" / "Watched") and status tab event listeners
+  - Edward: Interactive 1-5 star rating function and poster fallback handling
+*/
+
+const API_KEY = 'YOUR_TMDB_API_KEY'; // put real key here if testing live TMDB data
+const BASE_URL = 'https://api.themoviedb.org/3/'; // Brevin: added BASE_URL because it was throwing an error when running
 const TRENDING_MOVIES_URL = `${BASE_URL}trending/movie/week?api_key=${API_KEY}`;
 const IMAGE_URL = 'https://image.tmdb.org/t/p/w500';
 
-const STORAGE_KEY = 'filmflix_watchlist_v3';
+const STORAGE_KEY = 'filmflix_watchlist_v3'; // Esperanza: bumped key version while testing watchlist data
 const movieGrid = document.getElementById('movie-grid');
 let currentStatusFilter = 'all';
 
-// Sample movies (including La La Land & Interstellar) so the grid loads even without an API key
+// Esperanza: sample movies so the grid still has items even without a TMDB API key
 const SAMPLE_MOVIES = [
   {
     id: 'tt3783958',
@@ -88,14 +97,15 @@ const SAMPLE_MOVIES = [
   }
 ];
 
-// Load saved watchlist from localStorage, or start with SAMPLE_MOVIES
+// Esperanza: load saved movies from localStorage, or fall back to our sample list
 let movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...SAMPLE_MOVIES];
 
+// Esperanza: save current movies array to browser localStorage
 function saveMovies() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
 }
 
-// Fetch from TMDB if a real API key is added, otherwise render local/sample watchlist
+// Timothy: fetch trending movies from TMDB when a real API key is set, otherwise use local data
 async function getMovies() {
   if (!API_KEY || API_KEY === 'YOUR_TMDB_API_KEY') {
     saveMovies();
@@ -108,7 +118,7 @@ async function getMovies() {
     if (!response.ok) throw new Error('Invalid API response');
     const data = await response.json();
 
-    // Map TMDB results into our watchlist object format
+    // Timothy: convert TMDB response fields into the shape our watchlist cards expect
     const apiMovies = data.results.slice(0, 8).map((m) => ({
       id: String(m.id),
       title: m.title,
@@ -128,12 +138,12 @@ async function getMovies() {
     displayMovies(movies);
   } catch (error) {
     console.error('Error fetching data from movie API:', error);
-    // Graceful fallback so the page never shows a broken error message
+    // Timothy: keep showing local/sample movies if the network request fails
     displayMovies(movies);
   }
 }
 
-// Render filtered movie cards in the grid
+// Esperanza: filter movies by status + genre and render cards into #movie-grid
 function displayMovies(movieList) {
   if (!movieGrid) return;
   movieGrid.innerHTML = '';
@@ -158,10 +168,11 @@ function displayMovies(movieList) {
     const movieCard = document.createElement('div');
     movieCard.classList.add('movie-card');
 
+    // Edward: placeholder poster if a movie doesn't have an image URL or fails to load
     const fallbackPoster = `https://placehold.co/300x450/18181c/ffffff?text=${encodeURIComponent(movie.title)}`;
     const posterPath = movie.poster && movie.poster.trim() !== '' ? movie.poster : fallbackPoster;
 
-    // Interactive 1-5 star rating HTML
+    // Edward: build clickable 1-5 stars for each movie card
     let starsHtml = '';
     for (let i = 1; i <= 5; i++) {
       starsHtml += `<span class="star ${i <= movie.rating ? 'filled' : ''}" onclick="rateMovie('${movie.id}', ${i})">&#9733;</span>`;
@@ -185,7 +196,7 @@ function displayMovies(movieList) {
   });
 }
 
-// Toggle between "want-to-watch" and "watched"
+// Angel: switch a movie between "want-to-watch" and "watched" when button is clicked
 window.toggleStatus = function (id) {
   const target = movies.find((m) => m.id === id);
   if (target) {
@@ -195,7 +206,7 @@ window.toggleStatus = function (id) {
   }
 };
 
-// Rate a movie 1-5 stars
+// Edward: save star rating (1-5) and mark movie as watched
 window.rateMovie = function (id, stars) {
   const target = movies.find((m) => m.id === id);
   if (target) {
@@ -206,7 +217,7 @@ window.rateMovie = function (id, stars) {
   }
 };
 
-//Brevin: fixed the add to watchlist button
+// Brevin: fixed the add to watchlist button for featured cards
 window.quickAddMovie = function (title, genre, directorCast, year, poster) {
   const exists = movies.some((m) => m.title.toLowerCase() === title.toLowerCase());
   if (exists) {
@@ -228,7 +239,7 @@ window.quickAddMovie = function (title, genre, directorCast, year, poster) {
   displayMovies(movies);
 };
 
-// Status Filter Tabs ("All Movies", "Want to Watch", "Watched")
+// Angel: update active tab style and filter grid by watch status
 document.querySelectorAll('.filter-tab').forEach((button) => {
   button.addEventListener('click', () => {
     document.querySelectorAll('.filter-tab').forEach((btn) => btn.classList.remove('active'));
@@ -238,13 +249,13 @@ document.querySelectorAll('.filter-tab').forEach((button) => {
   });
 });
 
-// Genre Dropdown Filter
+// Esperanza: re-render grid whenever the genre dropdown changes
 const genreFilterEl = document.getElementById('genreFilter');
 if (genreFilterEl) {
   genreFilterEl.addEventListener('change', () => displayMovies(movies));
 }
 
-// "Add to Watchlist" Form Submission
+// Esperanza: handle submitting the "Add to Watchlist" form
 const movieForm = document.getElementById('movieForm');
 if (movieForm) {
   movieForm.addEventListener('submit', (e) => {
@@ -270,5 +281,5 @@ if (movieForm) {
   });
 }
 
-// Initialize on page load
+// Run initial load when page opens
 getMovies();

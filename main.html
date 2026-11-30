@@ -1,3 +1,13 @@
+<!--
+  Team Contributions - CSIT 337 Midterm Project (index.html):
+  - Christian Torres: Top navigation bar structure, logo container, navigation menu links, and profile area
+  - Esperanza Baquedano: Main page layout, hero header, featured movie spotlight grid, watchlist form inputs, filter controls, and movie grid container
+  - Brevin Kyei-Nimakoh: Anchor scroll links (#top, #featured-section), navbar link cleanup, and filter button fixes
+  - Timothy: La La Land featured spotlight card content, badges, and quick-add button setup
+  - Angel: La La Land featured spotlight card poster, summary copy, and rating layout
+  - Edward: Interstellar featured spotlight card details, metadata badges, and quick-add setup
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,14 +18,14 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 
-<body id="top"> <!--Brevin: made it so when you press the logo or home button it scrolls back to the top-->
-  <!--Christian Torres Work starts here-->
+<body id="top"> <!-- Brevin: made it so when you press the logo or home button it scrolls back to the top -->
+  <!-- Christian Torres Work starts here -->
   <nav class="navbar">
     <div class="navbar-container">
       <div class="logo-container">
-        <a href="#top" class="logo">FilmFlex</a> <!--just fixed this part so it goes to the right spot: Brevin edits start here-->
+        <a href="#top" class="logo">FilmFlex</a> <!-- Brevin edits start here: fixed logo anchor link -->
       </div>
-        <!-- Profile avatar image source: Local repository asset (images.jpeg) -->
+      <!-- Profile avatar image source: Local repository asset (images.jpeg) -->
 
       <div class="menu-container">
         <ul class="menu-list">
@@ -23,33 +33,32 @@
           <li class="menu-list-item"><a href="#movie-grid">Movies</a></li>
           <li class="menu-list-item"><a href="#featured-section">Popular</a></li>
         </ul>
-    </div>
+      </div>
 
-    <div class="profile-container">
+      <div class="profile-container">
         <img class="user-profile" src="images.jpeg" alt="profilepicture">
         <div class="profile-container-text">
           <span class="profile-text">Profile</span>
           <i class="fa-solid fa-angle-down"></i>
         </div>
       </div>
-    </div> <!--Brevin edits end here-->
+    </div> <!-- Brevin edits end here -->
   </nav>
-  <!--Christian Torres Work Ends here-->
+  <!-- Christian Torres Work Ends here -->
 
-  <!--Esperanza Baquedano Work starts here-->
-  <!--
-    CSIT 337 Midterm Project - Watchlist & Rating Features
-    Author: Esperanza Baquedano
-    Image Sources: Official movie poster thumbnails via IMDb / Amazon Media (m.media-amazon.com)
-  -->
+  <!-- Esperanza Baquedano Work starts here -->
+  <!-- Image Sources: Official movie poster thumbnails via IMDb / Amazon Media (m.media-amazon.com) -->
   <main class="main-content">
+    <!-- Esperanza: Page title and intro text -->
     <section class="hero-header">
       <h1>Trending &amp; Watchlist</h1>
       <p>Track what you want to watch, log completed films, and rate your favorites.</p>
     </section>
 
-    <!-- Side-by-Side Featured Movie Spotlight Grid (Inception, La La Land, Interstellar) -->
-    <div id="featured-section" class="featured-grid"> <!-- Brevin:fixed it so when clicked it jumps to featured cards -->
+    <!-- Esperanza: Side-by-Side Featured Movie Spotlight Grid (Inception, La La Land, Interstellar) -->
+    <div id="featured-section" class="featured-grid"> <!-- Brevin: fixed it so clicking Popular jumps to featured cards -->
+      
+      <!-- Esperanza: Inception featured movie card -->
       <section class="featured-movie-card">
         <div class="featured-poster">
           <img src="https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@._V1_SX300.jpg" alt="Inception Movie Poster">
@@ -80,7 +89,8 @@
           </div>
         </div>
       </section>
-              <!--Angel and Timothy-->
+
+      <!-- Angel and Timothy work starts here: La La Land featured movie card -->
       <section class="featured-movie-card">
         <div class="featured-poster">
           <img src="https://m.media-amazon.com/images/M/MV5BMzUzNDM2NzM2MV5BMl5BanBnXkFtZTgwNTM3NTg4OTE@._V1_SX300.jpg" alt="La La Land Movie Poster">
@@ -111,7 +121,9 @@
           </div>
         </div>
       </section>
+      <!-- Angel and Timothy work ends here -->
 
+      <!-- Edward works here: Interstellar featured movie card -->
       <section class="featured-movie-card">
         <div class="featured-poster">
           <img src="https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_SX300.jpg" alt="Interstellar Movie Poster">
@@ -142,9 +154,10 @@
           </div>
         </div>
       </section>
+      <!-- Edward work ends here -->
     </div>
 
-    <!-- Modern Dark Glass Form Card -->
+    <!-- Esperanza: Form section to add new movies or shows to the watchlist -->
     <section class="review-container">
       <h2>Add to Watchlist</h2>
       <form id="movieForm">
@@ -183,10 +196,11 @@
           <input type="number" id="year" placeholder="2016" min="1900" max="2030" required>
         </div>
 
-            <button type="submit">Save to Watchlist</button>
-  </form>
-</section>
-<!-- Brevin: fixed filter buttons and the watchedd buttons -->
+        <button type="submit">Save to Watchlist</button>
+      </form>
+    </section>
+
+    <!-- Brevin: fixed filter buttons and the watched status tabs -->
     <section class="filter-controls">
       <div class="status-tabs">
         <button type="button" class="filter-tab active" data-status="all">All Movies</button>
@@ -194,6 +208,7 @@
         <button type="button" class="filter-tab" data-status="watched">Watched</button>
       </div>
 
+      <!-- Esperanza: Dropdown to filter watchlist cards by genre -->
       <div class="genre-filter-box">
         <label for="genreFilter">Filter by Genre:</label>
         <select id="genreFilter">
@@ -207,11 +222,13 @@
       </div>
     </section>
 
+    <!-- Esperanza: Container where movie.js renders user watchlist cards -->
     <div id="movie-grid" class="movie-grid"></div>
-</main>
+  </main>
+  <!-- Esperanza Baquedano Work ends here -->
   
-    <!-- JavaScript files grouped at the bottom for better performance -->
-    <script src="movie.js"></script>
+  <!-- JavaScript file linked at the bottom so HTML loads first -->
+  <script src="movie.js"></script>
 
 </body>
 </html>
