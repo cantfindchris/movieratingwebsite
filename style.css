@@ -10,26 +10,19 @@
 
 /* Christian Torres Work starts here */
 
-.navbar {
-  width: 100%;
-  height: auto;
-  background: linear-gradient(90deg, rgba(18, 4, 6, 0.95) 0%, rgba(10, 10, 12, 0.95) 100%);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(229, 9, 20, 0.35);
-  align-items: center;
-  display: flex;
-  padding: 0.85rem 2rem;
-}
 
+.navbar {
+    width: 100%;
+    background-color: #10162b;
+    border-bottom: 2px solid #e9b84b;
+    padding: 15px 30px;
+}
 .navbar-container {
-  background-color: transparent;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  padding: 0 50px;
-  margin: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1240px;
+    margin: 0 auto;
 }
 
 .logo-container {
@@ -40,6 +33,14 @@
   margin-right: 20px;
 }
 
+.logo-image {
+  width: 220px;
+  height: 200px;
+  margin-left: 22px;
+  margin-top: 50px;
+  position:absolute;
+}
+
 .logo {
   top: 20px;
   left: 40px;
@@ -47,7 +48,7 @@
   width: auto;
   font-size: 50px;
   font-weight: 800;
-  color: #cd17da;
+  color: #e1a931;
   letter-spacing: 0.5px;
   margin-left: 120px;
   text-decoration: none;
@@ -86,7 +87,7 @@
 }
 
 .menu-list-item a:hover {
-  color: #e50914;
+  color: #f1ede3;
 }
 
 .profile-container {
@@ -120,7 +121,7 @@
 }
 
 .fa-solid.fa-angle-down {
-  color: #e50914;
+  color: #e1a931;;
 }
 
 /* Christian Torres Work Ends here */
@@ -147,17 +148,10 @@
 }
 
 body {
-  background-color: #0d0d0f;
-  background-image: 
-    radial-gradient(circle at top center, rgba(229, 9, 20, 0.28) 0%, rgba(120, 4, 10, 0.12) 40%, transparent 75%),
-    linear-gradient(180deg, #1f0507 0%, #0d0d0f 45%, #160406 100%);
-  background-attachment: fixed;
-  color: var(--text-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.6;
-  min-height: 100vh;
-  padding-bottom: 4rem;
+    background: #151d38;
+    color: #f1ede3;
 }
+
 
 /* Esperanza: Main Content Wrapper */
 .main-content {
@@ -168,9 +162,10 @@ body {
 
 /* Esperanza: Hero Section Title */
 .hero-header {
-  margin-bottom: 2rem;
-  border-left: 4px solid var(--netflix-red);
-  padding-left: 1rem;
+    border-left: none;
+    border-bottom: 1px solid #e9b84b;
+    padding-left: 0;
+    padding-bottom: 15px;
 }
 
 .hero-header h1 {
@@ -181,8 +176,7 @@ body {
 
 /* Timothy works here: styled hero header supporting text */
 .hero-header p {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
+    color: #aab1c3;
 }
 /* Timothy work ends here */
 
@@ -195,40 +189,49 @@ body {
 }
 
 /* Esperanza: Boxed Card Around Each Featured Movie */
-.featured-movie-card {
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(145deg, #1d1d24 0%, #121216 100%);
-  border: 1px solid var(--border-subtle);
-  border-top: 4px solid var(--netflix-red);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+.featured-movie-card,
+.movie-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
 }
 
-.featured-movie-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--netflix-red);
-  box-shadow: 0 16px 34px rgba(229, 9, 20, 0.22);
+
+.featured-poster img,
+.movie-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    background-color: #171717;
+
+    border: 8px solid #252525;
+    border-left: 22px solid #303030;
+    border-radius: 8px;
 }
 
-.featured-poster img {
-  width: 100%;
-  height: 360px;
-  object-fit: cover;
-  display: block;
-  border-bottom: 2px solid var(--netflix-red);
+/* https://www.w3schools.com/css/css_margin.asp
+   https://www.w3schools.com/css/css_padding.asp */
+
+
+.featured-details,
+.movie-card-body {
+    background: transparent;
+    padding: 10px 0;
+    border: none;
 }
 
-.featured-details {
-  flex: 1;
-  padding: 1.35rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.7rem;
+/* https://www.w3schools.com/css/css_pseudo_classes.asp */
+
+.featured-movie-card:hover,
+.movie-card:hover {
+    transform: none;
+    box-shadow: none;
 }
+
 
 /* Esperanza: Genre, Year & Featured Badges inside each movie box */
 .featured-badges {
@@ -238,38 +241,25 @@ body {
 }
 
 .badge-red {
-  background-color: var(--netflix-red);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 5px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+    background: transparent;
+    color: #e9b84b;
+    padding-left: 0;
 }
 
 /* Angel works here: secondary badge and tag styling */
 .badge-dark {
-  background-color: #262630;
-  color: var(--text-secondary);
-  border: 1px solid #343442;
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.22rem 0.6rem;
-  border-radius: 5px;
+    background: transparent;
+    border: none;
+    color: #aab1c3;
+    padding-left: 0;
 }
 /* Angel work ends here */
 
-.featured-details h2 {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--text-primary);
-}
-
-.featured-director {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  font-weight: 500;
+.featured-director,
+.featured-summary,
+.movie-card p {
+    color: #aab1c3;
+    font-size: 14px;
 }
 
 .featured-summary {
@@ -309,7 +299,7 @@ body {
 }
 
 .btn-featured {
-  background-color: var(--netflix-red);
+  background-color: #e50914;
   color: #ffffff;
   border: none;
   padding: 0.55rem 1rem;
@@ -328,18 +318,14 @@ body {
 
 /* Esperanza: Sleek Dark Form Card ("Add to Watchlist") */
 .review-container {
-  background: linear-gradient(145deg, #1b1b20, #131317);
-  border: 1px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 1.75rem;
-  margin-bottom: 2.25rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    background: #10162b;
+    border: 1px solid #343d54;
+    border-radius: 5px;
+    box-shadow: none;
 }
 
 .review-container h2 {
-  font-size: 1.25rem;
-  margin-bottom: 1.25rem;
-  color: var(--text-primary);
+    color: #e9b84b;
 }
 
 #movieForm {
@@ -356,11 +342,7 @@ body {
 }
 
 .form-group label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-secondary);
+    color: #aab1c3;
 }
 
 #movieForm input,
@@ -376,31 +358,26 @@ body {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#movieForm input:focus,
-#movieForm select:focus,
-.genre-filter-box select:focus {
-  outline: none;
-  border-color: var(--netflix-red);
-  box-shadow: 0 0 0 3px var(--netflix-red-glow);
+#movieForm input,
+#movieForm select,
+.genre-filter-box select {
+    background-color: #151d38;
+    border: 1px solid #626779;
+    border-radius: 3px;
+    color: #f1ede3;
 }
 
 #movieForm button[type="submit"] {
-  width: 100%;
-  padding: 0.72rem 1.2rem;
-  background-color: var(--netflix-red);
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.92rem;
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: #e9b84b;
+    color: #10162b;
+    border-radius: 3px;
+    box-shadow: none;
 }
 
 #movieForm button[type="submit"]:hover {
-  background-color: #f6121d;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px var(--netflix-red-glow);
+    background-color: #d4a33c;
+    box-shadow: none;
+    transform: none;
 }
 
 /* Esperanza: Watchlist Status & Genre Filter Controls */
@@ -437,9 +414,9 @@ body {
 }
 
 .filter-tab.active {
-  background-color: var(--netflix-red);
+ 
   color: #ffffff;
-  border-color: var(--netflix-red);
+  border-color: orange;
   box-shadow: 0 4px 15px var(--netflix-red-glow);
 }
 
@@ -480,7 +457,6 @@ body {
 
 .movie-card:hover {
   transform: translateY(-6px);
-  border-color: var(--netflix-red);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.75);
 }
 
@@ -488,7 +464,7 @@ body {
   width: 100%;
   height: 310px;
   object-fit: cover;
-  border-bottom: 2px solid var(--netflix-red);
+ 
 }
 
 .movie-card-body {
@@ -524,22 +500,19 @@ body {
 .star.filled {
   color: var(--star-gold);
 }
-
+.btn-featured,
 .movie-card button {
-  margin-top: 0.5rem;
-  width: 100%;
-  padding: 0.6rem;
-  background-color: #26262e;
-  color: #ffffff;
-  border: 1px solid #383844;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+    background: transparent;
+    color: #e9b84b;
+    border: 1px solid #e9b84b;
+    border-radius: 3px;
+    box-shadow: none;
 }
 
+.btn-featured:hover,
 .movie-card button:hover {
-  background-color: var(--netflix-red);
-  border-color: var(--netflix-red);
+    background: #e9b84b;
+    color: #10162b;
+    box-shadow: none;
+    transform: none;
 }
-/* Edward work ends here */
