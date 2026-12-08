@@ -296,27 +296,6 @@ document.getElementById('genreFilter').addEventListener('change', function () {
   displayMovies(movies);
 });
 
-// https://www.w3schools.com/js/js_htmldom_eventlistener.asp
-// https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
-var movieForm = document.getElementById('movieForm');
-movieForm.addEventListener('submit', function (event) {
-  event.preventDefault();
-  var posterInput = document.getElementById('posterUrl');
-  var movie = {
-    id: 'movie_' + Date.now(),
-    title: document.getElementById('movieId').value.trim(),
-    category: document.getElementById('category').value,
-    genre: document.getElementById('genre').value,
-    directorCast: document.getElementById('directorCast').value.trim(),
-    year: document.getElementById('year').value,
-    status: 'want-to-watch',
-    rating: 0,
-    poster: posterInput ? posterInput.value.trim() : ''
-  };
-  if (movie.title && addToWatchlist(movie)) {
-    movieForm.reset();
-  }
-});
 // Esperanza work ends here
 
 // Timothy work starts here
