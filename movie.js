@@ -1,6 +1,6 @@
 /*
   Team Contributions - CSIT 337 Midterm Project (movie.js):
-  - Esperanza Baquedano: Sample movie data, localStorage persistence, card rendering, genre/status filtering, & form handling
+  - Esperanza Baquedano: Sample movie data, card rendering, genre/status filtering, & form handling
   - Brevin Kyei-Nimakoh: BASE_URL fix, quickAddMovie button logic, & watchlist add fixes
   - Timothy: TMDB API fetch setup and fallback error handling
   - Angel: Status toggle logic ("Want to Watch" / "Watched") and status tab event listeners
@@ -15,7 +15,6 @@ const API_KEY = '4ef1ef33c692b1d965b7369b1cbc958e';
 const BASE_URL = 'https://api.themoviedb.org/3/';
 // Brevin work ends here
 const IMAGE_URL = 'https://image.tmdb.org/t/p/w500';
-const STORAGE_KEY = 'filmflix_watchlist_v3';
 const movieGrid = document.getElementById('movie-grid');
 const trendingGrid = document.getElementById('trending-movies');
 var currentStatusFilter = 'all';
@@ -103,13 +102,8 @@ const SAMPLE_MOVIES = [
   }
 ];
 
-// https://www.w3schools.com/js/js_api_web_storage.asp
-// https://www.w3schools.com/js/js_json_parse.asp
-var movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || SAMPLE_MOVIES.slice();
-
-function saveMovies() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
-}
+// https://www.w3schools.com/js/js_arrays.asp
+var movies = SAMPLE_MOVIES.slice();
 // Esperanza work ends here
 
 // https://www.w3schools.com/js/js_htmldom_nodes.asp
@@ -227,7 +221,7 @@ function toggleStatus(id) {
       break;
     }
   }
-  saveMovies();
+
   displayMovies(movies);
 }
 // Angel work ends here
@@ -242,7 +236,7 @@ function rateMovie(id, stars) {
       break;
     }
   }
-  saveMovies();
+
   displayMovies(movies);
 }
 // Edward work ends here
@@ -260,7 +254,7 @@ function addToWatchlist(movie) {
     }
   }
   movies.unshift(movie);
-  saveMovies();
+
   displayMovies(movies);
   alert(movie.title + ' has been added to your watchlist!');
   return true;
@@ -481,6 +475,5 @@ document.getElementById('clearSearch').addEventListener('click', function () {
   loadMovies('');
 });
 
-saveMovies();
 displayMovies(movies);
 loadMovies('');
