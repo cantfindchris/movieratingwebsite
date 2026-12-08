@@ -566,5 +566,130 @@ button:disabled {
     }
 }
 
-/* Angel work ends here */
-/* Timothy work ends here */
+/* Angel/Timothys work ends here */
+
+/* Timothy work Starts here */
+.signup-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(8, 11, 24, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10000;
+    animation: splashFade 0.3s ease;
+}
+
+.signup-overlay[hidden] {
+    display: none;
+}
+
+.signup-modal {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    max-height: 100%;
+    overflow-y: auto;
+    background-color: #10162b;
+    border: 1px solid #e9b84b;
+    border-radius: 8px;
+    padding: 32px 28px 28px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.signup-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: transparent;
+    border: none;
+    color: #aab1c3;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.signup-close:hover {
+    color: #e9b84b;
+}
+
+.signup-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 4px;
+}
+
+.signup-modal h2 {
+    color: #e9b84b;
+    font-size: 26px;
+}
+
+.signup-subtitle {
+    color: #aab1c3;
+    font-size: 14px;
+    margin: 6px 0 20px;
+}
+
+.signup-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+.signup-modal .form-group label {
+    color: #aab1c3;
+    font-size: 14px;
+}
+
+.signup-modal input {
+    background-color: #151d38;
+    color: #f1ede3;
+    border: 1px solid #626779;
+    border-radius: 3px;
+    padding: 10px;
+}
+
+.signup-modal input:focus {
+    outline: 2px solid #e9b84b;
+    outline-offset: 2px;
+}
+
+.signup-modal input.invalid {
+    border-color: #ff6b6b;
+}
+
+.signup-error {
+    color: #ff6b6b;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+.signup-submit {
+    background-color: #e9b84b;
+    color: #10162b;
+    border: 1px solid #e9b84b;
+    border-radius: 3px;
+    padding: 11px 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.signup-submit:hover {
+    background-color: #d4a33c;
+}
+
+.signup-success {
+    color: #e9b84b;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 30px 0 10px;
+}
+
+.profile-container {
+    cursor: pointer;
+}

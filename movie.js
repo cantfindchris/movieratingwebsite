@@ -484,3 +484,66 @@ document.getElementById('clearSearch').addEventListener('click', function () {
 saveMovies();
 displayMovies(movies);
 loadMovies('');
+
+//Timothys work starts here
+var MIN_PASSWORD_LENGTH = 8;
+
+var signupOverlay = document.getElementById('signup-overlay');
+var signupForm = document.getElementById('signupForm');
+var signupError = document.getElementById('signup-error');
+
+function openSignup() {
+  signupForm.reset();
+  signupForm.hidden = false;
+  signupError.textContent = '';
+  signupOverlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+  document.getElementById('signupName').focus();
+}
+
+function closeSignup() {
+  signupOverlay.hidden = true;
+  document.body.style.overflow = '';
+}
+
+document.getElementById('signup-close').addEventListener('click', closeSignup);
+
+
+signupForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  var name = document.getElementById('signupName');
+  var email = document.getElementById('signupEmail');
+  var password = document.getElementById('signupPassword');
+  var confirm = document.getElementById('signupConfirm');
+  var fields = [name, email, password, confirm];
+  fields.forEach(function (field) { field.classList.remove('invalid'); });
+
+  var message = '';
+  var badField = null;
+
+  if (name.value.trim() === '') {
+    message = 'Please enter your name.';
+    badField = name;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+    message = 'Please enter a valid email address.';
+    badField = email;
+  } else if (password.value.length < MIN_PASSWORD_LENGTH) {
+    message = 'Password must be longer than 8 characters.';
+    badField = password;
+  } else if (confirm.value !== password.value) {
+    message = 'Passwords do not match.';
+    badField = confirm;
+  }
+
+  if (badField) {
+    signupError.textContent = message;
+    badField.classList.add('invalid');
+    badField.focus();
+    return;
+  }
+
+  signupForm.reset();
+  closeSignup();
+});
+
+setTimeout(openSignup, 2600);
