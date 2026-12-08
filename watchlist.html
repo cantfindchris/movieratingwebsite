@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Watchlist | FilmFlex</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+</head>
+
+<body>
+  <!-- Christian Torres work starts here -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="logo-container">
+        <img src = "logo.GIF" alt="FilmFlex Logo" class="logo-image">
+        <!-- Brevin Kyei-Nimakoh work starts here: logo anchor fix -->
+        <a href="main.html#top" class="logo">FilmFlex</a>
+        <!-- Brevin Kyei-Nimakoh work ends here -->
+      </div>
+      <!-- Profile avatar image source: Local repository asset (images.jpeg) -->
+
+      <div class="menu-container">
+        <!-- Brevin Kyei-Nimakoh work starts here: navigation anchor edits -->
+        <ul class="menu-list">
+            <li class="menu-list-item"><a href="main.html#top">Home</a></li>
+            <li class="menu-list-item"><a href="main.html#featured-section">Recommendations</a></li>
+            <li class="menu-list-item"><a href="main.html#trending-movies">Trending</a></li>
+            <li class="menu-list-item"><a href="watchlist.html" aria-current="page">Watchlist</a></li>
+        </ul>
+        <!-- Brevin Kyei-Nimakoh work ends here -->
+      </div>
+
+      <div class="profile-container">
+        <img class="user-profile" src="images.jpeg" alt="profilepicture">
+        <div class="profile-container-text">
+          <span class="profile-text">Profile</span>
+          <i class="fa-solid fa-angle-down"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- Christian Torres work ends here -->
+
+  <main class="main-content">
+    <section class="hero-header">
+      <h1>My Watchlist</h1>
+      <p>Track what you want to watch, log completed films, and rate your favorites.</p>
+    </section>
+    <!-- Esperanza Baquedano work starts here: watchlist form and filter layout -->
+    <!-- Esperanza: Form section to add new movies or shows to the watchlist -->
+    <section class="review-container">
+      <h2>Add to Watchlist</h2>
+      <form id="movieForm">
+        <div class="form-group">
+          <label for="movieId">Movie Title or ID</label>
+          <input type="text" id="movieId" placeholder="e.g., La La Land or tt3783958" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="Movie">Movie</option>
+            <option value="TV Show">TV Show</option>
+            <option value="Documentary">Documentary</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="genre">Genre</label>
+          <select id="genre">
+            <option value="Action">Action</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Drama">Drama</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Horror">Horror</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Animation">Animation</option>
+            <option value="Crime">Crime</option>
+            <option value="Documentary">Documentary</option>
+            <option value="Family">Family</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="History">History</option>
+            <option value="Music">Music</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Romance">Romance</option>
+            <option value="Thriller">Thriller</option>
+            <option value="War">War</option>
+            <option value="Western">Western</option>
+            <option value="TV Movie">TV Movie</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="directorCast">Director / Cast</label>
+          <input type="text" id="directorCast" placeholder="e.g., Damien Chazelle" required>
+        </div>
+
+        <div class="form-group">
+          <label for="year">Release Year</label>
+          <input type="number" id="year" placeholder="2016" min="1900" max="2030" required>
+        </div>
+
+        <button type="submit">Save to Watchlist</button>
+      </form>
+    </section>
+
+    <section class="filter-controls">
+      <!-- Brevin Kyei-Nimakoh work starts here: filter button fixes -->
+      <div class="status-tabs">
+        <button type="button" class="filter-tab active" data-status="want-to-watch">Watchlist</button>
+        <button type="button" class="filter-tab" data-status="watched">Watched History</button>
+      </div>
+
+      <!-- Brevin Kyei-Nimakoh work ends here -->
+
+      <!-- Esperanza: Dropdown to filter watchlist cards by genre -->
+      <div class="genre-filter-box">
+        <label for="genreFilter">Filter by Genre:</label>
+        <select id="genreFilter">
+          <option value="all">All Genres</option>
+          <option value="Action">Action</option>
+          <option value="Sci-Fi">Sci-Fi</option>
+          <option value="Drama">Drama</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Horror">Horror</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Animation">Animation</option>
+            <option value="Crime">Crime</option>
+            <option value="Documentary">Documentary</option>
+            <option value="Family">Family</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="History">History</option>
+            <option value="Music">Music</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Romance">Romance</option>
+            <option value="Thriller">Thriller</option>
+            <option value="War">War</option>
+            <option value="Western">Western</option>
+            <option value="TV Movie">TV Movie</option>
+            <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Esperanza: Container where movie.js renders user watchlist cards -->
+    <div id="movie-grid" class="movie-grid"></div>
+    <!-- Esperanza Baquedano work ends here -->
+
+  </main>
+  <script src="movie.js"></script>
+</body>
+</html>
