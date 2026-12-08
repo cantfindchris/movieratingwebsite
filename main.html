@@ -1,13 +1,3 @@
-<!--
-  Team Contributions - CSIT 337 Midterm Project (index.html):
-  - Christian Torres: Top navigation bar structure, logo container, navigation menu links, and profile area
-  - Esperanza Baquedano: Main page layout, hero header, featured movie spotlight grid, watchlist form inputs, filter controls, and movie grid container
-  - Brevin Kyei-Nimakoh: Anchor scroll links (#top, #featured-section), navbar link cleanup, and filter button fixes
-  - Timothy: La La Land featured spotlight card content, badges, and quick-add button setup
-  - Angel: La La Land featured spotlight card poster, summary copy, and rating layout
-  - Edward: Interstellar featured spotlight card details, metadata badges, and quick-add setup
--->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,22 +8,41 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 
+<!-- Brevin Kyei-Nimakoh work starts here: Home anchor -->
 <body id="top"> <!-- Brevin: made it so when you press the logo or home button it scrolls back to the top -->
-  <!-- Christian Torres Work starts here -->
+  <!-- Brevin Kyei-Nimakoh work ends here -->
+    
+  <!-- Timothy and Angel work starts here: splash screen (shared) -->
+  <!-- https://www.w3schools.com/html/html_images.asp -->
+    <!-- https://www.w3schools.com/html/html_div.asp -->
+
+  <div id="splash-screen">
+    <div class="splash-YES">
+        <img src="logo.GIF" alt="FilmFlex Logo" class="splash-logo">
+        <h1>FilmFlex</h1>
+    </div>
+</div>
+  <!-- Timothy and Angel work ends here -->
+
+  <!-- Christian Torres work starts here -->
   <nav class="navbar">
     <div class="navbar-container">
       <div class="logo-container">
         <img src = "logo.GIF" alt="FilmFlex Logo" class="logo-image">
-        <a href="#top" class="logo">FilmFlex</a> <!-- Brevin edits start here: fixed logo anchor link -->
+        <!-- Brevin Kyei-Nimakoh work starts here: logo anchor fix -->
+        <a href="#top" class="logo">FilmFlex</a>
+        <!-- Brevin Kyei-Nimakoh work ends here -->
       </div>
       <!-- Profile avatar image source: Local repository asset (images.jpeg) -->
 
       <div class="menu-container">
+        <!-- Brevin Kyei-Nimakoh work starts here: navigation anchor edits -->
         <ul class="menu-list">
           <li class="menu-list-item"><a href="#top">Home</a></li>
           <li class="menu-list-item"><a href="#movie-grid">Movies</a></li>
-          <li class="menu-list-item"><a href="#featured-section">Popular</a></li>
+          <li class="menu-list-item"><a href="#trending-movies">Popular</a></li>
         </ul>
+        <!-- Brevin Kyei-Nimakoh work ends here -->
       </div>
 
       <div class="profile-container">
@@ -43,11 +52,11 @@
           <i class="fa-solid fa-angle-down"></i>
         </div>
       </div>
-    </div> <!-- Brevin edits end here -->
+    </div>
   </nav>
-  <!-- Christian Torres Work Ends here -->
+  <!-- Christian Torres work ends here -->
 
-  <!-- Esperanza Baquedano Work starts here -->
+  <!-- Esperanza Baquedano work starts here: main layout -->
   <!-- Image Sources: Official movie poster thumbnails via IMDb / Amazon Media (m.media-amazon.com) -->
   <main class="main-content">
     <!-- Esperanza: Page title and intro text -->
@@ -55,15 +64,28 @@
       <h1>Trending &amp; Watchlist</h1>
       <p>Track what you want to watch, log completed films, and rate your favorites.</p>
     </section>
+    <!-- Esperanza Baquedano work ends here -->
+
+    <!-- TMDB search and trending section -->
     <!-- https://www.w3schools.com/html/html_div.asp -->
 
-    <h2 class="trending-title">Trending This Week</h2>
+    <!-- https://www.w3schools.com/html/html_forms.asp -->
+    <form id="movieSearchForm" class="movie-search">
+      <input type="search" id="movieSearch" placeholder="Search for a movie..." aria-label="Search for a movie">
+      <button type="submit">Search</button>
+      <button type="button" id="clearSearch">Clear</button>
+    </form>
 
-      <div id="trending-movies" class="featured-grid">
-        <p>Loading movies...</p>
-      </div>
+    <h2 id="trending-title" class="trending-title">Trending This Week</h2>
+
+    <div id="trending-movies" class="featured-grid" aria-live="polite">
+      <p>Loading movies...</p>
+    </div>
+
+    <!-- Esperanza Baquedano work starts here: featured grid and Inception -->
+    <h2 class="trending-title">Recommendations</h2>
     <!-- Esperanza: Side-by-Side Featured Movie Spotlight Grid (Inception, La La Land, Interstellar) -->
-    <div id="featured-section" class="featured-grid"> <!-- Brevin: fixed it so clicking Popular jumps to featured cards -->
+    <div id="featured-section" class="featured-grid"> <!-- Staff picks -->
       
       <!-- Esperanza: Inception featured movie card -->
 
@@ -99,13 +121,18 @@
         </div>
       </section>
 
+      <!-- Esperanza Baquedano work ends here -->
+
       <!-- Angel and Timothy work starts here: La La Land featured movie card -->
       <section class="featured-movie-card">
+        <!-- Angel work starts here: poster -->
         <div class="featured-poster">
           <img src="https://m.media-amazon.com/images/M/MV5BMzUzNDM2NzM2MV5BMl5BanBnXkFtZTgwNTM3NTg4OTE@._V1_SX300.jpg" alt="La La Land Movie Poster">
         </div>
+        <!-- Angel work ends here -->
 
         <div class="featured-details">
+          <!-- Timothy work starts here: badges and movie details -->
           <div class="featured-badges">
             <span class="badge-red">Staff Favorite</span>
             <span class="badge-dark">Drama &bull; 2016</span>
@@ -115,24 +142,31 @@
           <h2>La La Land</h2>
           <p class="featured-director">Directed by Damien Chazelle &bull; Starring Ryan Gosling, Emma Stone</p>
           
+          <!-- Timothy work ends here -->
+          <!-- Angel work starts here: summary -->
           <p class="featured-summary">
             While navigating their careers in Los Angeles, a dedicated jazz pianist and an aspiring actress fall in love while attempting to reconcile their aspirations for the future.
           </p>
+          <!-- Angel work ends here -->
 
           <div class="featured-footer">
+            <!-- Angel work starts here: rating layout -->
             <div class="featured-rating">
               <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
               <span class="rating-score">4.8 / 5.0</span>
             </div>
+            <!-- Angel work ends here -->
+            <!-- Timothy work starts here: quick-add button -->
             <button type="button" class="btn-featured" onclick="quickAddMovie('La La Land', 'Drama', 'Damien Chazelle, Ryan Gosling, Emma Stone', 2016, 'https://m.media-amazon.com/images/M/MV5BMzUzNDM2NzM2MV5BMl5BanBnXkFtZTgwNTM3NTg4OTE@._V1_SX300.jpg')">
               + Add to My Watchlist
             </button>
+            <!-- Timothy work ends here -->
           </div>
         </div>
       </section>
       <!-- Angel and Timothy work ends here -->
 
-      <!-- Edward works here: Interstellar featured movie card -->
+      <!-- Edward work starts here: Interstellar featured movie card -->
       <section class="featured-movie-card">
         <div class="featured-poster">
           <img src="https://m.media-amazon.com/images/M/MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@._V1_SX300.jpg" alt="Interstellar Movie Poster">
@@ -166,6 +200,7 @@
       <!-- Edward work ends here -->
     </div>
 
+    <!-- Esperanza Baquedano work starts here: watchlist form and filter layout -->
     <!-- Esperanza: Form section to add new movies or shows to the watchlist -->
     <section class="review-container">
       <h2>Add to Watchlist</h2>
@@ -192,6 +227,21 @@
             <option value="Drama">Drama</option>
             <option value="Comedy">Comedy</option>
             <option value="Horror">Horror</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Animation">Animation</option>
+            <option value="Crime">Crime</option>
+            <option value="Documentary">Documentary</option>
+            <option value="Family">Family</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="History">History</option>
+            <option value="Music">Music</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Romance">Romance</option>
+            <option value="Thriller">Thriller</option>
+            <option value="War">War</option>
+            <option value="Western">Western</option>
+            <option value="TV Movie">TV Movie</option>
+            <option value="Unknown">Unknown</option>
           </select>
         </div>
 
@@ -209,13 +259,15 @@
       </form>
     </section>
 
-    <!-- Brevin: fixed filter buttons and the watched status tabs -->
     <section class="filter-controls">
+      <!-- Brevin Kyei-Nimakoh work starts here: filter button fixes -->
       <div class="status-tabs">
         <button type="button" class="filter-tab active" data-status="all">All Movies</button>
         <button type="button" class="filter-tab" data-status="want-to-watch">Want to Watch</button>
         <button type="button" class="filter-tab" data-status="watched">Watched</button>
       </div>
+
+      <!-- Brevin Kyei-Nimakoh work ends here -->
 
       <!-- Esperanza: Dropdown to filter watchlist cards by genre -->
       <div class="genre-filter-box">
@@ -227,16 +279,42 @@
           <option value="Drama">Drama</option>
           <option value="Comedy">Comedy</option>
           <option value="Horror">Horror</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Animation">Animation</option>
+            <option value="Crime">Crime</option>
+            <option value="Documentary">Documentary</option>
+            <option value="Family">Family</option>
+            <option value="Fantasy">Fantasy</option>
+            <option value="History">History</option>
+            <option value="Music">Music</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Romance">Romance</option>
+            <option value="Thriller">Thriller</option>
+            <option value="War">War</option>
+            <option value="Western">Western</option>
+            <option value="TV Movie">TV Movie</option>
+            <option value="Unknown">Unknown</option>
         </select>
       </div>
     </section>
 
     <!-- Esperanza: Container where movie.js renders user watchlist cards -->
+    <h2 class="trending-title">My Watchlist</h2>
     <div id="movie-grid" class="movie-grid"></div>
+    <!-- Esperanza Baquedano work ends here -->
+
+    <!-- TMDB attribution -->
+    <!-- https://developer.themoviedb.org/docs/faq -->
+    <footer class="tmdb-credits">
+      <h2>Credits</h2>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <a href="https://www.themoviedb.org/">The Movie Database</a>
+    </footer>
   </main>
-  <!-- Esperanza Baquedano Work ends here -->
+
   
   <!-- JavaScript file linked at the bottom so HTML loads first -->
+  <!-- https://www.w3schools.com/js/js_whereto.asp -->
   <script src="movie.js"></script>
 
 </body>

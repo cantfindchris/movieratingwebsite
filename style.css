@@ -1,518 +1,570 @@
 /*
-  Team Contributions - CSIT 337 Midterm Project:
-  - Christian Torres: Top navbar layout, logo, menu items, and profile/toggle area
-  - Esperanza Baquedano: Red/black theme, featured movie cards, watchlist form, filters, and poster grid
-  - Brevin Kyei-Nimakoh: Watchlist add logic, navbar link fixes, and link underline cleanup
-  - Timothy: Hero header supporting text styling
-  - Angel: Secondary badge/tag styling
-  - Edward: Styled the interactive star ratings and watchlist card buttons
+  Team Contributions - CSIT 337 Project (style.css)
+  Christian Torres: Navbar, logo, navigation layout and profile styling
+  Esperanza Baquedano: Main layout, original movie cards, grids and watchlist form
+  Brevin Kyei-Nimakoh: Navigation links and shared filter styling
+  Timothy: Hero supporting text and shared splash screen
+  Angel: Badges, shared filter styling and shared splash screen
+  Edward: Personal star ratings and original watchlist button styling
 */
 
-/* Christian Torres Work starts here */
+/* https://www.w3schools.com/css/css3_box-sizing.asp
+   https://www.w3schools.com/css/css_font.asp */
 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
+body {
+    background-color: #151d38;
+    color: #f1ede3;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+/* Christian work starts here */
+/* navigation */
 .navbar {
     width: 100%;
     background-color: #10162b;
     border-bottom: 2px solid #e9b84b;
-    padding: 15px 30px;
+    padding: 12px 24px;
 }
+
 .navbar-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     max-width: 1240px;
     margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20
+    
 }
 
 .logo-container {
-  margin-left: -20px;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  margin-right: 20px;
-}
-
-.logo-image {
-  width: 220px;
-  height: 200px;
-  margin-left: 22px;
-  margin-top: 50px;
-  position:absolute;
-}
-
-.logo {
-  top: 20px;
-  left: 40px;
-  margin: 0;
-  width: auto;
-  font-size: 50px;
-  font-weight: 800;
-  color: #e1a931;
-  letter-spacing: 0.5px;
-  margin-left: 120px;
-  text-decoration: none;
-}
-
-.menu-container {
-  flex: 6;
-  display: flex;
-  align-items: center;
-}
-
-.menu-list {
-  display: flex;
-  color: hwb(221 78% 3%);
-  list-style: none;
-  font-weight: bold;
-  margin-left: 20px;
-  font-size: 20px;
-}
-
-.menu-list-item {
-  margin-left: 50px;
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-
-.menu-list-item:hover {
-  color: #e50914;
-}
-
-/* Brevin: made it so the buttons dont have the blue underline */
-.menu-list-item a {
-  color: hwb(221 78% 3%);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.menu-list-item a:hover {
-  color: #f1ede3;
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 60px;
+    padding-left: 80px;
 }
 
 .profile-container {
-  flex: 2;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  justify-content: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-image {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.logo {
+    color: #e9b84b;
+    font-size: 38px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    list-style: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Christian work ends here */
+
+/* Brevin work starts here */
+/* navigation links */
+.menu-list-item a {
+    color: #f1ede3;
+    text-decoration: none;
+}
+
+.menu-list-item a:hover {
+    color: #e9b84b;
+}
+
+/* Brevin work ends here */
+
+/* Christian work starts here */
+/* profile area */
+.user-profile {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .profile-text {
-  font-weight: bold;
-  color: hwb(221 78% 3%);
-  font-size: 20px;
-}
-
-.user-profile {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  object-fit: cover;
-  margin-left: 75px;
-}
-
-.toggle {
-  width: 40px;
-  height: 20px;
-  background-color: white;
-  border-radius: 30px;
-  margin-left: 20px;
+    font-weight: bold;
 }
 
 .fa-solid.fa-angle-down {
-  color: #e1a931;;
+    color: #e9b84b;
 }
 
-/* Christian Torres Work Ends here */
+/* Christian work ends here */
 
-
-/* Esperanza Baquedano Work starts here */
-:root {
-  --bg-main: #0d0d0f;
-  --bg-card: #18181c;
-  --bg-input: #232329;
-  --netflix-red: #e50914;
-  --netflix-red-glow: rgba(229, 9, 20, 0.35);
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --border-subtle: #2c2c35;
-  --star-gold: #f5c518;
-}
-
-/* Esperanza: Reset default margins/padding and include borders in element sizing */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-    background: #151d38;
-    color: #f1ede3;
-}
-
-
-/* Esperanza: Main Content Wrapper */
+/* Esperanza work starts here */
+/* main layout */
+/* https://www.w3schools.com/css/css_margin.asp
+   https://www.w3schools.com/css/css_padding.asp */
 .main-content {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 30px 24px;
 }
 
-/* Esperanza: Hero Section Title */
 .hero-header {
-    border-left: none;
     border-bottom: 1px solid #e9b84b;
-    padding-left: 0;
-    padding-bottom: 15px;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
 }
 
 .hero-header h1 {
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
+    font-size: 30px;
 }
 
-/* Timothy works here: styled hero header supporting text */
+/* Esperanza work ends here */
+
+/* Timothy work starts here */
+/* supporting text */
 .hero-header p {
     color: #aab1c3;
 }
+
+.trending-title {
+    color: #e9b84b;
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
 /* Timothy work ends here */
 
-/* Esperanza: Side-by-Side Featured Movies Grid (Inception, La La Land, Interstellar) */
-.featured-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
+/* Movie search - shared integration */
+/* https://www.w3schools.com/css/css3_flexbox.asp
+   https://www.w3schools.com/css/css_forms.asp */
+.movie-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
 }
 
-/* Esperanza: Boxed Card Around Each Featured Movie */
-.featured-movie-card,
-.movie-card {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 0;
-    overflow: visible;
+.movie-search input {
+    flex: 1;
+    min-width: 180px;
 }
 
+/* Esperanza work starts here */
+/* original movie grid and card layout, with later shared updates */
+/* https://www.w3schools.com/css/css_grid.asp */
+.featured-grid, .movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 36px;
+}
 
-.featured-poster img,
-.movie-card img {
+#trending-movies {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 18px;
+}
+
+.movie-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-message {
+    grid-column: 1 / -1;
+    color: #aab1c3;
+}
+
+/* https://www.w3schools.com/css/css3_flexbox.asp */
+.featured-movie-card, .movie-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: transparent;
+}
+
+/* https://www.w3schools.com/css/css_border.asp
+   https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio
+   https://www.w3schools.com/css/css3_object-fit.asp */
+.featured-poster img, .movie-card img {
     display: block;
     width: 100%;
-    height: auto;
     aspect-ratio: 2 / 3;
     object-fit: contain;
     background-color: #171717;
-
-    border: 8px solid #252525;
-    border-left: 22px solid #303030;
-    border-radius: 8px;
+    border: 6px solid #252525;
+    border-left: 15px solid #303030;
+    border-radius: 5px;
 }
 
-/* https://www.w3schools.com/css/css_margin.asp
-   https://www.w3schools.com/css/css_padding.asp */
+#trending-movies .featured-poster img {
+    border-width: 4px;
+    border-left-width: 10px;
+}
 
-
-.featured-details,
-.movie-card-body {
-    background: transparent;
+.featured-details, .movie-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 6px;
     padding: 10px 0;
-    border: none;
+    overflow-wrap: break-word;
 }
 
-/* https://www.w3schools.com/css/css_pseudo_classes.asp */
-
-.featured-movie-card:hover,
-.movie-card:hover {
-    transform: none;
-    box-shadow: none;
+.featured-details h2, .movie-card h3 {
+    font-size: 18px;
 }
 
+#trending-movies h2 {
+    font-size: 15px;
+}
 
-/* Esperanza: Genre, Year & Featured Badges inside each movie box */
+.featured-director, .featured-summary, .movie-card p,
+#trending-movies .featured-details p {
+    font-size: 14px;
+    color: #aab1c3;
+}
+
+/* Esperanza work ends here */
+
+/* Angel work starts here */
+/* badge styling */
 .featured-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
 }
 
 .badge-red {
-    background: transparent;
     color: #e9b84b;
-    padding-left: 0;
 }
 
-/* Angel works here: secondary badge and tag styling */
 .badge-dark {
-    background: transparent;
-    border: none;
     color: #aab1c3;
-    padding-left: 0;
 }
+
 /* Angel work ends here */
 
-.featured-director,
-.featured-summary,
-.movie-card p {
-    color: #aab1c3;
-    font-size: 14px;
-}
-
-.featured-summary {
-  font-size: 0.9rem;
-  color: #d4d4d8;
-  line-height: 1.55;
-}
-
-/* Esperanza: Featured Card Rating & Quick-Add Button Footer */
+/* Esperanza work starts here */
+/* featured card footer */
 .featured-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #343d54;
 }
 
 .featured-rating {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.featured-rating .stars {
-  color: var(--star-gold);
-  font-size: 1.15rem;
-  margin: 0;
-}
-
-.rating-score {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.btn-featured {
-  background-color: #e50914;
-  color: #ffffff;
-  border: none;
-  padding: 0.55rem 1rem;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-}
-
-.btn-featured:hover {
-  background-color: #f6121d;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px var(--netflix-red-glow);
-}
-
-/* Esperanza: Sleek Dark Form Card ("Add to Watchlist") */
-.review-container {
-    background: #10162b;
-    border: 1px solid #343d54;
-    border-radius: 5px;
-    box-shadow: none;
-}
-
-.review-container h2 {
+.rating-score, .featured-rating .stars,
+#trending-movies .featured-details .rating-score {
     color: #e9b84b;
+    font-size: 14px;
 }
 
-#movieForm {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1rem;
-  align-items: end;
-}
+/* Esperanza work ends here */
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.form-group label {
-    color: #aab1c3;
-}
-
-#movieForm input,
-#movieForm select,
-.genre-filter-box select {
-  width: 100%;
-  padding: 0.7rem 0.9rem;
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  color: var(--text-primary);
-  font-size: 0.92rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-#movieForm input,
-#movieForm select,
-.genre-filter-box select {
-    background-color: #151d38;
-    border: 1px solid #626779;
-    border-radius: 3px;
-    color: #f1ede3;
-}
-
+/* Shared button styles - original watchlist button contributions by Edward */
+/* https://www.w3schools.com/css/css3_buttons.asp */
+.btn-featured, .watchlist-button, .movie-search button, .filter-tab,
 #movieForm button[type="submit"] {
+    background-color: transparent;
+    color: #e9b84b;
+    border: 1px solid #e9b84b;
+    border-radius: 3px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-featured:hover, .watchlist-button:hover, .movie-search button:hover,
+.filter-tab:hover, .filter-tab.active, #movieForm button[type="submit"] {
     background-color: #e9b84b;
     color: #10162b;
-    border-radius: 3px;
-    box-shadow: none;
 }
 
 #movieForm button[type="submit"]:hover {
     background-color: #d4a33c;
-    box-shadow: none;
-    transform: none;
 }
 
-/* Esperanza: Watchlist Status & Genre Filter Controls */
+#trending-movies .btn-featured, .watchlist-button {
+    margin-top: auto;
+    width: 100%;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+/* Esperanza work starts here */
+/* watchlist form, with shared input styling */
+/* https://www.w3schools.com/css/css_forms.asp */
+.review-container {
+    background-color: #10162b;
+    border: 1px solid #343d54;
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 28px;
+}
+
+.review-container h2 {
+    color: #e9b84b;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+#movieForm {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: end;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label, .genre-filter-box label {
+    color: #aab1c3;
+    font-size: 14px;
+}
+
+.movie-search input, #movieForm input, #movieForm select, .genre-filter-box select {
+    background-color: #151d38;
+    color: #f1ede3;
+    border: 1px solid #626779;
+    border-radius: 3px;
+    padding: 10px;
+    min-width: 0;
+}
+
+.movie-search input:focus, #movieForm input:focus, #movieForm select:focus,
+.genre-filter-box select:focus, button:focus-visible, a:focus-visible {
+    outline: 2px solid #e9b84b;
+    outline-offset: 2px;
+}
+
+/* Esperanza work ends here */
+
+/* Brevin work starts here */
+/* Angel work starts here */
+/* Shared filter styling */
+/* https://www.w3schools.com/css/css3_flexbox.asp */
+.filter-controls, .status-tabs, .genre-filter-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 .filter-controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
+    justify-content: space-between;
+    margin-bottom: 24px;
 }
 
-.status-tabs {
-  display: flex;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-}
+/* Angel work ends here */
+/* Brevin work ends here */
 
-.filter-tab {
-  background-color: var(--bg-card);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-  padding: 0.55rem 1.25rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.filter-tab:hover {
-  color: var(--text-primary);
-  border-color: #4a4a57;
-}
-
-.filter-tab.active {
- 
-  color: #ffffff;
-  border-color: orange;
-  box-shadow: 0 4px 15px var(--netflix-red-glow);
-}
-
-.genre-filter-box {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.genre-filter-box label {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-.genre-filter-box select {
-  width: auto;
-  min-width: 155px;
-}
-
-/* Esperanza: Dynamic User Watchlist Movie Cards Grid */
-.movie-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1.5rem;
-}
-
-.movie-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.movie-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.75);
-}
-
-.movie-card img {
-  width: 100%;
-  height: 310px;
-  object-fit: cover;
- 
-}
-
-.movie-card-body {
-  padding: 1.1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.movie-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.movie-card p {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-}
-/* Esperanza Baquedano Work ends here */
-
-/* Edward works here: interactive gold star ratings and watchlist card buttons */
+/* Edward work starts here */
+/* personal star ratings */
 .stars {
-  font-size: 1.35rem;
-  cursor: pointer;
-  margin: 0.35rem 0;
+    display: flex;
+    gap: 4px;
 }
 
 .star {
-  color: #3f3f4a;
-  transition: color 0.15s ease, transform 0.15s ease;
-}
-
-.star.filled {
-  color: var(--star-gold);
-}
-.btn-featured,
-.movie-card button {
     background: transparent;
-    color: #e9b84b;
-    border: 1px solid #e9b84b;
-    border-radius: 3px;
-    box-shadow: none;
+    border: none;
+    color: #8b91a0;
+    font-size: 23px;
+    cursor: pointer;
+    padding: 3px;
 }
 
-.btn-featured:hover,
-.movie-card button:hover {
-    background: #e9b84b;
-    color: #10162b;
-    box-shadow: none;
-    transform: none;
+.star.filled, .star:hover {
+    color: #e9b84b;
 }
+
+/* Edward work ends here */
+
+/* TMDB credits - shared integration */
+/* https://developer.themoviedb.org/docs/faq */
+.tmdb-credits {
+    border-top: 1px solid #343d54;
+    padding-top: 20px;
+    color: #aab1c3;
+    font-size: 13px;
+}
+
+.tmdb-credits h2 {
+    font-size: 16px;
+    color: #f1ede3;
+}
+
+.tmdb-credits a {
+    color: #e9b84b;
+}
+
+/* https://www.w3schools.com/css/css_rwd_mediaqueries.asp */
+@media (max-width: 900px) {
+    #trending-movies, .movie-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .navbar-container {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    #trending-movies, .featured-grid, .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+    #movieForm {
+        grid-template-columns: 1fr;
+    }
+    .main-content {
+        padding: 20px 15px;
+    }
+    .logo {
+        font-size: 30px;
+    }
+    .logo-image {
+        width: 65px;
+        height: 65px;
+    }
+    .menu-list {
+        gap: 15px;
+        font-size: 16px;
+    }
+    .movie-search input {
+        flex-basis: 100%;
+    }
+}
+
+
+/* Timothy work starts here */
+/* Angel work starts here */
+
+/* https://www.w3schools.com/css/css_positioning.asp */
+/* https://www.w3schools.com/css/css3_flexbox.asp */
+
+#splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #10162b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0px;
+    z-index: 9999;
+    animation: splashExit 0.6s ease 2s forwards;
+}
+
+/* https://www.w3schools.com/css/css_grid.asp */
+
+.splash-YES {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+}
+
+/* https://www.w3schools.com/css/css_positioning.asp */
+/* https://www.w3schools.com/css/css3_2dtransforms.asp */
+
+.splash-logo {
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    justify-self: end;
+    transform: translateX(40%);
+}
+
+#splash-screen h1 {
+    grid-column: 2;
+    color: #e9b84b;
+    font-size: 75px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+}
+
+/* https://www.w3schools.com/css/css3_animations.asp */
+
+.splash-logo,
+#splash-screen h1 {
+    animation: splashFade 0.8s ease;
+}
+
+@keyframes splashFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes splashExit {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* https://www.w3schools.com/css/css_rwd_mediaqueries.asp */
+
+@media (max-width: 600px) {
+    .splash-logo {
+        width: 100px;
+    }
+
+    #splash-screen h1 {
+        font-size: 40px;
+    }
+}
+
+/* Angel work ends here */
+/* Timothy work ends here */

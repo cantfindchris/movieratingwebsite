@@ -7,16 +7,22 @@
   - Edward: Interactive 1-5 star rating function and poster fallback handling
 */
 
-const API_KEY = 'YOUR_TMDB_API_KEY'; // put real key here if testing live TMDB data
-const BASE_URL = 'https://api.themoviedb.org/3/'; // Brevin: added BASE_URL because it was throwing an error when running
-const TRENDING_MOVIES_URL = `${BASE_URL}trending/movie/week?api_key=${API_KEY}`;
+// https://developer.themoviedb.org/docs/getting-started
+
+
+const API_KEY = '4ef1ef33c692b1d965b7369b1cbc958e';
+// Brevin work starts here
+const BASE_URL = 'https://api.themoviedb.org/3/';
+// Brevin work ends here
 const IMAGE_URL = 'https://image.tmdb.org/t/p/w500';
-
-const STORAGE_KEY = 'filmflix_watchlist_v3'; // Esperanza: bumped key version while testing watchlist data
+const STORAGE_KEY = 'filmflix_watchlist_v3';
 const movieGrid = document.getElementById('movie-grid');
-let currentStatusFilter = 'all';
+const trendingGrid = document.getElementById('trending-movies');
+var currentStatusFilter = 'all';
 
-// Esperanza: sample movies so the grid still has items even without a TMDB API key
+// Esperanza work starts here
+// https://www.w3schools.com/js/js_arrays.asp
+// https://www.w3schools.com/js/js_objects.asp
 const SAMPLE_MOVIES = [
   {
     id: 'tt3783958',
@@ -97,189 +103,384 @@ const SAMPLE_MOVIES = [
   }
 ];
 
-// Esperanza: load saved movies from localStorage, or fall back to our sample list
-let movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...SAMPLE_MOVIES];
+// https://www.w3schools.com/js/js_api_web_storage.asp
+// https://www.w3schools.com/js/js_json_parse.asp
+var movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || SAMPLE_MOVIES.slice();
 
-// Esperanza: save current movies array to browser localStorage
 function saveMovies() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
 }
+// Esperanza work ends here
 
-// Timothy: fetch trending movies from TMDB when a real API key is set, otherwise use local data
-async function getMovies() {
-  if (!API_KEY || API_KEY === 'YOUR_TMDB_API_KEY') {
-    saveMovies();
-    displayMovies(movies);
-    return;
+// https://www.w3schools.com/js/js_htmldom_nodes.asp
+// https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent
+function addText(parent, tag, text, className) {
+  var element = document.createElement(tag);
+  element.textContent = text;
+  if (className) {
+    element.className = className;
   }
-
-  try {
-    const response = await fetch(TRENDING_MOVIES_URL);
-    if (!response.ok) throw new Error('Invalid API response');
-    const data = await response.json();
-
-    // Timothy: convert TMDB response fields into the shape our watchlist cards expect
-    const apiMovies = data.results.slice(0, 8).map((m) => ({
-      id: String(m.id),
-      title: m.title,
-      category: 'Movie',
-      genre: 'Action',
-      directorCast: 'Trending on TMDB',
-      year: m.release_date ? m.release_date.slice(0, 4) : '2026',
-      status: 'want-to-watch',
-      rating: Math.round((m.vote_average || 0) / 2),
-      poster: m.poster_path ? `${IMAGE_URL}${m.poster_path}` : ''
-    }));
-
-    if (!localStorage.getItem(STORAGE_KEY)) {
-      movies = [...SAMPLE_MOVIES, ...apiMovies];
-      saveMovies();
-    }
-    displayMovies(movies);
-  } catch (error) {
-    console.error('Error fetching data from movie API:', error);
-    // Timothy: keep showing local/sample movies if the network request fails
-    displayMovies(movies);
-  }
+  parent.appendChild(element);
+  return element;
 }
 
-// Esperanza: filter movies by status + genre and render cards into #movie-grid
+// Edward work starts here
+// https://developer.themoviedb.org/docs/image-basics
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/error_event
+function addPoster(parent, poster, title) {
+  var image = document.createElement('img');
+  image.alt = title + ' movie poster';
+  image.className = 'movie-poster';
+  image.loading = 'lazy';
+  var fallback = 'https://placehold.co/300x450/18181c/ffffff?text=No+Poster';
+  image.onerror = function () {
+    image.onerror = null;
+    image.src = fallback;
+  };
+  image.src = poster || fallback;
+  parent.appendChild(image);
+}
+// Edward work ends here
+
+// Esperanza work starts here
+// https://www.w3schools.com/js/js_htmldom_eventlistener.asp
+// https://www.w3schools.com/js/js_loop_for.asp
 function displayMovies(movieList) {
-  if (!movieGrid) return;
-  movieGrid.innerHTML = '';
+  movieGrid.textContent = '';
+  var selectedGenre = document.getElementById('genreFilter').value;
 
-  const genreSelect = document.getElementById('genreFilter');
-  const selectedGenre = genreSelect ? genreSelect.value : 'all';
-
-  const filtered = movieList.filter((movie) => {
-    const matchesStatus = currentStatusFilter === 'all' || movie.status === currentStatusFilter;
-    const matchesGenre =
-      selectedGenre === 'all' ||
+  for (var i = 0; i < movieList.length; i++) {
+    var movie = movieList[i];
+    var matchesStatus = currentStatusFilter === 'all' || movie.status === currentStatusFilter;
+    var matchesGenre = selectedGenre === 'all' ||
       (movie.genre && movie.genre.toLowerCase().includes(selectedGenre.toLowerCase()));
-    return matchesStatus && matchesGenre;
-  });
 
-  if (filtered.length === 0) {
-    movieGrid.innerHTML = `<p style="color: #a1a1aa; grid-column: 1 / -1;">No movies match your current filter.</p>`;
-    return;
+    if (matchesStatus && matchesGenre) {
+      movieGrid.appendChild(createWatchlistCard(movie));
+    }
   }
 
-  filtered.forEach((movie) => {
-    const movieCard = document.createElement('div');
-    movieCard.classList.add('movie-card');
-
-    // Edward: placeholder poster if a movie doesn't have an image URL or fails to load
-    const fallbackPoster = `https://placehold.co/300x450/18181c/ffffff?text=${encodeURIComponent(movie.title)}`;
-    const posterPath = movie.poster && movie.poster.trim() !== '' ? movie.poster : fallbackPoster;
-
-    // Edward: build clickable 1-5 stars for each movie card
-    let starsHtml = '';
-    for (let i = 1; i <= 5; i++) {
-      starsHtml += `<span class="star ${i <= movie.rating ? 'filled' : ''}" onclick="rateMovie('${movie.id}', ${i})">&#9733;</span>`;
-    }
-
-    movieCard.innerHTML = `
-      <img src="${posterPath}" alt="${movie.title}" class="movie-poster" onerror="this.src='${fallbackPoster}'">
-      <div class="movie-card-body">
-        <h3>${movie.title}</h3>
-        <p>${movie.year} &bull; ${movie.genre} (${movie.category})</p>
-        <p>${movie.directorCast}</p>
-        <p>Status: <strong>${movie.status === 'watched' ? 'Watched' : 'Want to Watch'}</strong></p>
-        <div class="stars">${starsHtml}</div>
-        <button onclick="toggleStatus('${movie.id}')">
-          ${movie.status === 'watched' ? 'Move to Want to Watch' : 'Mark as Watched'}
-        </button>
-      </div>
-    `;
-
-    movieGrid.appendChild(movieCard);
-  });
+  if (movieGrid.children.length === 0) {
+    addText(movieGrid, 'p', 'No movies match your current filter.', 'grid-message');
+  }
 }
 
-// Angel: switch a movie between "want-to-watch" and "watched" when button is clicked
-window.toggleStatus = function (id) {
-  const target = movies.find((m) => m.id === id);
-  if (target) {
-    target.status = target.status === 'watched' ? 'want-to-watch' : 'watched';
-    saveMovies();
-    displayMovies(movies);
-  }
-};
+function createWatchlistCard(movie) {
+  var card = document.createElement('div');
+  card.className = 'movie-card';
+  addPoster(card, movie.poster, movie.title);
 
-// Edward: save star rating (1-5) and mark movie as watched
-window.rateMovie = function (id, stars) {
-  const target = movies.find((m) => m.id === id);
-  if (target) {
-    target.rating = stars;
-    target.status = 'watched';
-    saveMovies();
-    displayMovies(movies);
+  var body = document.createElement('div');
+  body.className = 'movie-card-body';
+  addText(body, 'h3', movie.title);
+  addText(body, 'p', movie.year + ' • ' + movie.genre + ' (' + movie.category + ')');
+  addText(body, 'p', movie.directorCast);
+  var status = 'Want to Watch';
+  if (movie.status === 'watched') {
+    status = 'Watched';
   }
-};
+  addText(body, 'p', 'Status: ' + status);
 
-// Brevin: fixed the add to watchlist button for featured cards
-window.quickAddMovie = function (title, genre, directorCast, year, poster) {
-  const exists = movies.some((m) => m.title.toLowerCase() === title.toLowerCase());
-  if (exists) {
-    alert(`${title} is already in your watchlist!`);
-    return;
+  // Edward work starts here
+  var stars = document.createElement('div');
+  stars.className = 'stars';
+  // https://www.w3schools.com/js/js_let.asp
+  for (let i = 1; i <= 5; i++) {
+    var star = addText(stars, 'button', '★', 'star');
+    star.type = 'button';
+    star.setAttribute('aria-label', 'Rate ' + i + ' out of 5');
+    if (i <= movie.rating) {
+      star.classList.add('filled');
+    }
+    star.addEventListener('click', function () {
+      rateMovie(movie.id, i);
+    });
   }
-  movies.unshift({
-    id: 'movie_' + Date.now(),
-    title,
-    category: 'Movie',
-    genre,
-    directorCast,
-    year,
-    status: 'want-to-watch',
-    rating: 0,
-    poster
+  body.appendChild(stars);
+  // Edward work ends here
+
+  // Angel work starts here
+  var button = addText(body, 'button', 'Mark as Watched', 'watchlist-button');
+  button.type = 'button';
+  if (movie.status === 'watched') {
+    button.textContent = 'Move to Want to Watch';
+  }
+  button.addEventListener('click', function () {
+    toggleStatus(movie.id);
   });
+  // Angel work ends here
+  card.appendChild(body);
+  return card;
+}
+// Esperanza work ends here
+
+// Angel work starts here
+// https://www.w3schools.com/js/js_loop_for.asp
+function toggleStatus(id) {
+  for (var i = 0; i < movies.length; i++) {
+    if (movies[i].id === id) {
+      if (movies[i].status === 'watched') {
+        movies[i].status = 'want-to-watch';
+      } else {
+        movies[i].status = 'watched';
+      }
+      break;
+    }
+  }
   saveMovies();
   displayMovies(movies);
-};
+}
+// Angel work ends here
 
-// Angel: update active tab style and filter grid by watch status
-document.querySelectorAll('.filter-tab').forEach((button) => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.filter-tab').forEach((btn) => btn.classList.remove('active'));
+// Edward work starts here
+// https://www.w3schools.com/js/js_loop_for.asp
+function rateMovie(id, stars) {
+  for (var i = 0; i < movies.length; i++) {
+    if (movies[i].id === id) {
+      movies[i].rating = stars;
+      movies[i].status = 'watched';
+      break;
+    }
+  }
+  saveMovies();
+  displayMovies(movies);
+}
+// Edward work ends here
+
+// Brevin work starts here
+// https://www.w3schools.com/js/js_array_methods.asp
+// https://www.w3schools.com/js/js_popup.asp
+function addToWatchlist(movie) {
+  for (var i = 0; i < movies.length; i++) {
+    if (movies[i].id === movie.id ||
+        (movies[i].title.toLowerCase() === movie.title.toLowerCase() &&
+         String(movies[i].year) === String(movie.year))) {
+      alert(movie.title + ' is already in your watchlist!');
+      return false;
+    }
+  }
+  movies.unshift(movie);
+  saveMovies();
+  displayMovies(movies);
+  alert(movie.title + ' has been added to your watchlist!');
+  return true;
+}
+
+function quickAddMovie(title, genre, directorCast, year, poster) {
+  addToWatchlist({
+    id: 'movie_' + Date.now(),
+    title: title,
+    category: 'Movie',
+    genre: genre,
+    directorCast: directorCast,
+    year: year,
+    status: 'want-to-watch',
+    rating: 0,
+    poster: poster
+  });
+}
+// Brevin work ends here
+
+// Angel work starts here
+// https://www.w3schools.com/js/js_htmldom_eventlistener.asp
+// https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
+var filterTabs = document.querySelectorAll('.filter-tab');
+filterTabs.forEach(function (button) {
+  button.addEventListener('click', function () {
+    filterTabs.forEach(function (tab) {
+      tab.classList.remove('active');
+    });
     button.classList.add('active');
     currentStatusFilter = button.dataset.status;
     displayMovies(movies);
   });
 });
+// Angel work ends here
 
-// Esperanza: re-render grid whenever the genre dropdown changes
-const genreFilterEl = document.getElementById('genreFilter');
-if (genreFilterEl) {
-  genreFilterEl.addEventListener('change', () => displayMovies(movies));
+// Esperanza work starts here
+document.getElementById('genreFilter').addEventListener('change', function () {
+  displayMovies(movies);
+});
+
+// https://www.w3schools.com/js/js_htmldom_eventlistener.asp
+// https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
+var movieForm = document.getElementById('movieForm');
+movieForm.addEventListener('submit', function (event) {
+  event.preventDefault();
+  var posterInput = document.getElementById('posterUrl');
+  var movie = {
+    id: 'movie_' + Date.now(),
+    title: document.getElementById('movieId').value.trim(),
+    category: document.getElementById('category').value,
+    genre: document.getElementById('genre').value,
+    directorCast: document.getElementById('directorCast').value.trim(),
+    year: document.getElementById('year').value,
+    status: 'want-to-watch',
+    rating: 0,
+    poster: posterInput ? posterInput.value.trim() : ''
+  };
+  if (movie.title && addToWatchlist(movie)) {
+    movieForm.reset();
+  }
+});
+// Esperanza work ends here
+
+// Timothy work starts here
+// https://www.w3schools.com/js/js_api_fetch.asp
+// https://www.w3schools.com/js/js_errors.asp
+// https://www.w3schools.com/js/js_async.asp
+// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+// https://developer.themoviedb.org/docs/search-and-query-for-details
+// https://developer.themoviedb.org/docs/popularity-and-trending
+async function loadMovies(search) {
+  var heading = document.getElementById('trending-title');
+  var limit = 6;
+  var url = BASE_URL + 'trending/movie/week?api_key=' + encodeURIComponent(API_KEY);
+
+  heading.textContent = 'Trending This Week';
+  if (search) {
+    heading.textContent = 'Search Results: ' + search;
+    limit = 12;
+    url = BASE_URL + 'search/movie?api_key=' + encodeURIComponent(API_KEY) +
+      '&query=' + encodeURIComponent(search) + '&include_adult=false';
+  }
+
+  trendingGrid.textContent = '';
+  if (!API_KEY || API_KEY === 'YOUR_TMDB_API_KEY') {
+    addText(trendingGrid, 'p', 'Add your TMDB API key in movie.js to load movies.', 'grid-message');
+    return;
+  }
+  addText(trendingGrid, 'p', 'Loading movies...', 'grid-message');
+
+  try {
+    var response = await fetch(url);
+    if (!response.ok) {
+      throw new Error('TMDB request failed');
+    }
+    var data = await response.json();
+    trendingGrid.textContent = '';
+    var count = 0;
+    for (var i = 0; i < data.results.length && count < limit; i++) {
+      if (!data.results[i].adult) {
+        trendingGrid.appendChild(createApiCard(data.results[i]));
+        count++;
+      }
+    }
+    if (count === 0) {
+      addText(trendingGrid, 'p', 'No movies found.', 'grid-message');
+    }
+  } catch (error) {
+    trendingGrid.textContent = '';
+    addText(trendingGrid, 'p', 'Could not load movies. Check your TMDB key or internet connection.', 'grid-message');
+    console.error(error);
+  }
+}
+// Timothy work ends here
+
+// https://developer.themoviedb.org/docs/image-basics
+// https://www.w3schools.com/js/js_htmldom_nodes.asp
+function createApiCard(movie) {
+  var card = document.createElement('section');
+  card.className = 'featured-movie-card';
+  var poster = document.createElement('div');
+  poster.className = 'featured-poster';
+  var posterURL = '';
+  if (movie.poster_path) {
+    posterURL = IMAGE_URL + movie.poster_path;
+  }
+  addPoster(poster, posterURL, movie.title);
+  card.appendChild(poster);
+
+  var details = document.createElement('div');
+  details.className = 'featured-details';
+  addText(details, 'h2', movie.title);
+  var year = 'Unknown year';
+  if (movie.release_date) {
+    year = movie.release_date.slice(0, 4);
+  }
+  addText(details, 'p', year);
+  var rating = 'Not yet rated';
+  if (movie.vote_count > 0) {
+    rating = '★ ' + movie.vote_average.toFixed(1) + ' / 10 TMDB';
+  }
+  addText(details, 'p', rating, 'rating-score');
+  var button = addText(details, 'button', '+ Add to Watchlist', 'btn-featured');
+  button.type = 'button';
+  button.addEventListener('click', function () {
+    addApiMovie(movie, button);
+  });
+  card.appendChild(details);
+  return card;
 }
 
-// Esperanza: handle submitting the "Add to Watchlist" form
-const movieForm = document.getElementById('movieForm');
-if (movieForm) {
-  movieForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const posterInput = document.getElementById('posterUrl');
-
-    const newMovie = {
-      id: 'movie_' + Date.now(),
-      title: document.getElementById('movieId').value.trim(),
-      category: document.getElementById('category').value,
-      genre: document.getElementById('genre').value.trim(),
-      directorCast: document.getElementById('directorCast').value.trim(),
-      year: document.getElementById('year').value,
+// https://developer.themoviedb.org/reference/movie-details
+// https://developer.themoviedb.org/docs/append-to-response
+async function addApiMovie(movie, button) {
+  button.disabled = true;
+  button.textContent = 'Adding...';
+  try {
+    var url = BASE_URL + 'movie/' + movie.id + '?api_key=' +
+      encodeURIComponent(API_KEY) + '&append_to_response=credits';
+    var response = await fetch(url);
+    if (!response.ok) {
+      throw new Error('Could not load movie details');
+    }
+    var details = await response.json();
+    var genres = [];
+    for (var i = 0; i < details.genres.length; i++) {
+      var genre = details.genres[i].name;
+      if (genre === 'Science Fiction') {
+        genre = 'Sci-Fi';
+      }
+      genres.push(genre);
+    }
+    var names = [];
+    var crew = details.credits.crew;
+    for (var i = 0; i < crew.length; i++) {
+      if (crew[i].job === 'Director') {
+        names.push(crew[i].name);
+      }
+    }
+    var cast = details.credits.cast;
+    for (var i = 0; i < cast.length && i < 3; i++) {
+      names.push(cast[i].name);
+    }
+    var saved = addToWatchlist({
+      id: details.imdb_id || 'tmdb_' + movie.id,
+      title: movie.title,
+      category: 'Movie',
+      genre: genres.join(', ') || 'Unknown',
+      directorCast: names.join(', ') || 'Not available',
+      year: (details.release_date || '').slice(0, 4) || 'Unknown',
       status: 'want-to-watch',
       rating: 0,
-      poster: posterInput ? posterInput.value.trim() : ''
-    };
-
-    movies.unshift(newMovie);
-    saveMovies();
-    displayMovies(movies);
-    e.target.reset();
-  });
+      poster: movie.poster_path ? IMAGE_URL + movie.poster_path : ''
+    });
+    if (saved) {
+      button.textContent = 'Added to Watchlist';
+      return;
+    }
+  } catch (error) {
+    alert('Unable to add this movie. Please try again.');
+    console.error(error);
+  }
+  button.disabled = false;
+  button.textContent = '+ Add to Watchlist';
 }
 
-// Run initial load when page opens
-getMovies();
+// https://www.w3schools.com/js/js_htmldom_eventlistener.asp
+// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent
+var searchInput = document.getElementById('movieSearch');
+document.getElementById('movieSearchForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  loadMovies(searchInput.value.trim());
+});
+
+document.getElementById('clearSearch').addEventListener('click', function () {
+  searchInput.value = '';
+  loadMovies('');
+});
+
+saveMovies();
+displayMovies(movies);
+loadMovies('');
