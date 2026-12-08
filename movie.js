@@ -2,23 +2,23 @@
   Team Contributions - CSIT 337 Midterm Project (movie.js):
   - Esperanza Baquedano: Sample movie data, localStorage persistence, card rendering, genre/status filtering, & form handling
   - Brevin Kyei-Nimakoh: BASE_URL fix, quickAddMovie button logic, & watchlist add fixes
-  - Timothy: TMDB API fetch setup and fallback error handling
+  - Timothy: TMDB API fetch setup, fallback error handling, & signup popup
   - Angel: Status toggle logic ("Want to Watch" / "Watched") and status tab event listeners
   - Edward: Interactive 1-5 star rating function and poster fallback handling
 */
 
 // https://developer.themoviedb.org/docs/getting-started
-
-
 const API_KEY = '4ef1ef33c692b1d965b7369b1cbc958e';
+
 // Brevin work starts here
 const BASE_URL = 'https://api.themoviedb.org/3/';
 // Brevin work ends here
+
 const IMAGE_URL = 'https://image.tmdb.org/t/p/w500';
 const STORAGE_KEY = 'filmflix_watchlist_v3';
 const movieGrid = document.getElementById('movie-grid');
 const trendingGrid = document.getElementById('trending-movies');
-var currentStatusFilter = 'all';
+var currentStatusFilter = 'want-to-watch';
 
 // Esperanza work starts here
 // https://www.w3schools.com/js/js_arrays.asp
@@ -105,7 +105,11 @@ const SAMPLE_MOVIES = [
 
 // https://www.w3schools.com/js/js_api_web_storage.asp
 // https://www.w3schools.com/js/js_json_parse.asp
-var movies = JSON.parse(localStorage.getItem(STORAGE_KEY)) || SAMPLE_MOVIES.slice();
+function loadWatchlist() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY)) || SAMPLE_MOVIES.slice();
+}
+
+var movies = loadWatchlist();
 
 function saveMovies() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
@@ -146,12 +150,14 @@ function addPoster(parent, poster, title) {
 // https://www.w3schools.com/js/js_htmldom_eventlistener.asp
 // https://www.w3schools.com/js/js_loop_for.asp
 function displayMovies(movieList) {
+  if (!movieGrid) return;
+
   movieGrid.textContent = '';
   var selectedGenre = document.getElementById('genreFilter').value;
 
   for (var i = 0; i < movieList.length; i++) {
     var movie = movieList[i];
-    var matchesStatus = currentStatusFilter === 'all' || movie.status === currentStatusFilter;
+    var matchesStatus = movie.status === currentStatusFilter;
     var matchesGenre = selectedGenre === 'all' ||
       (movie.genre && movie.genre.toLowerCase().includes(selectedGenre.toLowerCase()));
 
@@ -165,6 +171,95 @@ function displayMovies(movieList) {
   }
 }
 
+function addMovieTitle(parent, headingTag, movie) {
+  var heading = addText(parent, headingTag, '');
+  var button = addText(heading, 'button', movie.title, 'movie-details-link');
+  button.type = 'button';
+  button.addEventListener('click', function () {
+    showMovieDetails(movie);
+  });
+}
+
+async function fetchTmdb(path, params = {}) {
+  var query = new URLSearchParams({ api_key: API_KEY, ...params });
+  var response = await fetch(BASE_URL + path + '?' + query);
+  if (!response.ok) {
+    throw new Error('TMDB request failed');
+  }
+  return response.json();
+}
+
+function fetchMovieDetails(id) {
+  return fetchTmdb('movie/' + id, { append_to_response: 'credits' });
+}
+
+async function findTmdbMovieId(movie) {
+  if (movie.category === 'TV Show') return;
+  if (movie.tmdbId) return movie.tmdbId;
+  if (/^tmdb_\d+$/.test(movie.id)) return movie.id.slice(5);
+
+  var imdbId = [movie.id, movie.title].find(value => /^tt\d+$/i.test(value));
+  if (imdbId) {
+    var match = await fetchTmdb('find/' + imdbId, { external_source: 'imdb_id' });
+    return match.movie_results[0]?.id;
+  }
+
+  var params = { query: movie.title, include_adult: 'false' };
+  if (/^\d{4}$/.test(movie.year)) params.year = movie.year;
+
+  var results = await fetchTmdb('search/movie', params);
+  var title = movie.title.trim().toLowerCase();
+  var exactMatch = results.results.find(result =>
+    [result.title, result.original_title].some(name => name?.toLowerCase() === title)
+  );
+
+  return exactMatch?.id;
+}
+
+async function showMovieDetails(movie) {
+  var dialog = document.createElement('dialog');
+  dialog.className = 'movie-details-dialog';
+  dialog.setAttribute('aria-labelledby', 'movie-details-title');
+
+  var close = addText(dialog, 'button', 'Close', 'btn-featured');
+  close.type = 'button';
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => dialog.remove());
+
+  var heading = addText(dialog, 'h2', movie.title);
+  heading.id = 'movie-details-title';
+
+  var content = addText(dialog, 'div', 'Loading movie details…');
+  content.setAttribute('aria-live', 'polite');
+  document.body.appendChild(dialog);
+  dialog.showModal();
+
+  try {
+    var id = await findTmdbMovieId(movie);
+    if (!id) {
+      content.textContent = 'No matching movie was found on TMDB.';
+      return;
+    }
+
+    var details = await fetchMovieDetails(id);
+    heading.textContent = details.title || movie.title;
+    content.textContent = '';
+
+    var directors = (details.credits?.crew || [])
+      .filter(person => person.job === 'Director')
+      .map(person => person.name);
+    var cast = (details.credits?.cast || []).slice(0, 8).map(person => person.name);
+
+    addText(content, 'h3', 'Overview');
+    addText(content, 'p', details.overview || 'No overview available.');
+    addText(content, 'p', 'Director: ' + (directors.join(', ') || 'Not available'));
+    addText(content, 'p', 'Cast: ' + (cast.join(', ') || 'Not available'));
+    addText(content, 'p', 'Runtime: ' + (details.runtime ? details.runtime + ' minutes' : 'Not available'));
+  } catch (error) {
+    content.textContent = 'Could not load movie details from TMDB. Please try again.';
+  }
+}
+
 function createWatchlistCard(movie) {
   var card = document.createElement('div');
   card.className = 'movie-card';
@@ -172,9 +267,10 @@ function createWatchlistCard(movie) {
 
   var body = document.createElement('div');
   body.className = 'movie-card-body';
-  addText(body, 'h3', movie.title);
+  addMovieTitle(body, 'h3', movie);
   addText(body, 'p', movie.year + ' • ' + movie.genre + ' (' + movie.category + ')');
   addText(body, 'p', movie.directorCast);
+
   var status = 'Want to Watch';
   if (movie.status === 'watched') {
     status = 'Watched';
@@ -209,6 +305,7 @@ function createWatchlistCard(movie) {
     toggleStatus(movie.id);
   });
   // Angel work ends here
+
   card.appendChild(body);
   return card;
 }
@@ -251,6 +348,7 @@ function rateMovie(id, stars) {
 // https://www.w3schools.com/js/js_array_methods.asp
 // https://www.w3schools.com/js/js_popup.asp
 function addToWatchlist(movie) {
+  movies = loadWatchlist();
   for (var i = 0; i < movies.length; i++) {
     if (movies[i].id === movie.id ||
         (movies[i].title.toLowerCase() === movie.title.toLowerCase() &&
@@ -259,6 +357,7 @@ function addToWatchlist(movie) {
       return false;
     }
   }
+
   movies.unshift(movie);
   saveMovies();
   displayMovies(movies);
@@ -298,31 +397,35 @@ filterTabs.forEach(function (button) {
 // Angel work ends here
 
 // Esperanza work starts here
-document.getElementById('genreFilter').addEventListener('change', function () {
-  displayMovies(movies);
-});
+if (movieGrid) {
+  document.getElementById('genreFilter').addEventListener('change', function () {
+    displayMovies(movies);
+  });
 
-// https://www.w3schools.com/js/js_htmldom_eventlistener.asp
-// https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
-var movieForm = document.getElementById('movieForm');
-movieForm.addEventListener('submit', function (event) {
-  event.preventDefault();
-  var posterInput = document.getElementById('posterUrl');
-  var movie = {
-    id: 'movie_' + Date.now(),
-    title: document.getElementById('movieId').value.trim(),
-    category: document.getElementById('category').value,
-    genre: document.getElementById('genre').value,
-    directorCast: document.getElementById('directorCast').value.trim(),
-    year: document.getElementById('year').value,
-    status: 'want-to-watch',
-    rating: 0,
-    poster: posterInput ? posterInput.value.trim() : ''
-  };
-  if (movie.title && addToWatchlist(movie)) {
-    movieForm.reset();
-  }
-});
+  // https://www.w3schools.com/js/js_htmldom_eventlistener.asp
+  // https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
+  var movieForm = document.getElementById('movieForm');
+  movieForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var posterInput = document.getElementById('posterUrl');
+    var movie = {
+      id: 'movie_' + Date.now(),
+      title: document.getElementById('movieId').value.trim(),
+      category: document.getElementById('category').value,
+      genre: document.getElementById('genre').value,
+      directorCast: document.getElementById('directorCast').value.trim(),
+      year: document.getElementById('year').value,
+      status: 'want-to-watch',
+      rating: 0,
+      poster: posterInput ? posterInput.value.trim() : ''
+    };
+
+    if (movie.title && addToWatchlist(movie)) {
+      movieForm.reset();
+    }
+  });
+}
 // Esperanza work ends here
 
 // Timothy work starts here
@@ -357,15 +460,18 @@ async function loadMovies(search) {
     if (!response.ok) {
       throw new Error('TMDB request failed');
     }
+
     var data = await response.json();
     trendingGrid.textContent = '';
     var count = 0;
+
     for (var i = 0; i < data.results.length && count < limit; i++) {
       if (!data.results[i].adult) {
         trendingGrid.appendChild(createApiCard(data.results[i]));
         count++;
       }
     }
+
     if (count === 0) {
       addText(trendingGrid, 'p', 'No movies found.', 'grid-message');
     }
@@ -382,6 +488,7 @@ async function loadMovies(search) {
 function createApiCard(movie) {
   var card = document.createElement('section');
   card.className = 'featured-movie-card';
+
   var poster = document.createElement('div');
   poster.className = 'featured-poster';
   var posterURL = '';
@@ -393,22 +500,26 @@ function createApiCard(movie) {
 
   var details = document.createElement('div');
   details.className = 'featured-details';
-  addText(details, 'h2', movie.title);
+  addMovieTitle(details, 'h2', { title: movie.title, tmdbId: movie.id });
+
   var year = 'Unknown year';
   if (movie.release_date) {
     year = movie.release_date.slice(0, 4);
   }
   addText(details, 'p', year);
+
   var rating = 'Not yet rated';
   if (movie.vote_count > 0) {
     rating = '★ ' + movie.vote_average.toFixed(1) + ' / 10 TMDB';
   }
   addText(details, 'p', rating, 'rating-score');
+
   var button = addText(details, 'button', '+ Add to Watchlist', 'btn-featured');
   button.type = 'button';
   button.addEventListener('click', function () {
     addApiMovie(movie, button);
   });
+
   card.appendChild(details);
   return card;
 }
@@ -418,15 +529,11 @@ function createApiCard(movie) {
 async function addApiMovie(movie, button) {
   button.disabled = true;
   button.textContent = 'Adding...';
+
   try {
-    var url = BASE_URL + 'movie/' + movie.id + '?api_key=' +
-      encodeURIComponent(API_KEY) + '&append_to_response=credits';
-    var response = await fetch(url);
-    if (!response.ok) {
-      throw new Error('Could not load movie details');
-    }
-    var details = await response.json();
+    var details = await fetchMovieDetails(movie.id);
     var genres = [];
+
     for (var i = 0; i < details.genres.length; i++) {
       var genre = details.genres[i].name;
       if (genre === 'Science Fiction') {
@@ -434,6 +541,7 @@ async function addApiMovie(movie, button) {
       }
       genres.push(genre);
     }
+
     var names = [];
     var crew = details.credits.crew;
     for (var i = 0; i < crew.length; i++) {
@@ -441,12 +549,15 @@ async function addApiMovie(movie, button) {
         names.push(crew[i].name);
       }
     }
+
     var cast = details.credits.cast;
     for (var i = 0; i < cast.length && i < 3; i++) {
       names.push(cast[i].name);
     }
+
     var saved = addToWatchlist({
       id: details.imdb_id || 'tmdb_' + movie.id,
+      tmdbId: movie.id,
       title: movie.title,
       category: 'Movie',
       genre: genres.join(', ') || 'Unknown',
@@ -456,6 +567,7 @@ async function addApiMovie(movie, button) {
       rating: 0,
       poster: movie.poster_path ? IMAGE_URL + movie.poster_path : ''
     });
+
     if (saved) {
       button.textContent = 'Added to Watchlist';
       return;
@@ -464,28 +576,35 @@ async function addApiMovie(movie, button) {
     alert('Unable to add this movie. Please try again.');
     console.error(error);
   }
+
   button.disabled = false;
   button.textContent = '+ Add to Watchlist';
 }
 
 // https://www.w3schools.com/js/js_htmldom_eventlistener.asp
 // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent
-var searchInput = document.getElementById('movieSearch');
-document.getElementById('movieSearchForm').addEventListener('submit', function (event) {
-  event.preventDefault();
-  loadMovies(searchInput.value.trim());
-});
+if (trendingGrid) {
+  var searchInput = document.getElementById('movieSearch');
 
-document.getElementById('clearSearch').addEventListener('click', function () {
-  searchInput.value = '';
+  document.getElementById('movieSearchForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    loadMovies(searchInput.value.trim());
+  });
+
+  document.getElementById('clearSearch').addEventListener('click', function () {
+    searchInput.value = '';
+    loadMovies('');
+  });
+
   loadMovies('');
+}
+
+window.addEventListener('pageshow', function () {
+  movies = loadWatchlist();
+  displayMovies(movies);
 });
 
-saveMovies();
-displayMovies(movies);
-loadMovies('');
-
-//Timothys work starts here
+// Timothy's signup work starts here
 var MIN_PASSWORD_LENGTH = 8;
 
 var signupOverlay = document.getElementById('signup-overlay');
@@ -506,44 +625,50 @@ function closeSignup() {
   document.body.style.overflow = '';
 }
 
-document.getElementById('signup-close').addEventListener('click', closeSignup);
+if (signupOverlay && signupForm) {
+  document.getElementById('signup-close').addEventListener('click', closeSignup);
 
+  signupForm.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-signupForm.addEventListener('submit', function (event) {
-  event.preventDefault();
-  var name = document.getElementById('signupName');
-  var email = document.getElementById('signupEmail');
-  var password = document.getElementById('signupPassword');
-  var confirm = document.getElementById('signupConfirm');
-  var fields = [name, email, password, confirm];
-  fields.forEach(function (field) { field.classList.remove('invalid'); });
+    var name = document.getElementById('signupName');
+    var email = document.getElementById('signupEmail');
+    var password = document.getElementById('signupPassword');
+    var confirm = document.getElementById('signupConfirm');
+    var fields = [name, email, password, confirm];
 
-  var message = '';
-  var badField = null;
+    fields.forEach(function (field) {
+      field.classList.remove('invalid');
+    });
 
-  if (name.value.trim() === '') {
-    message = 'Please enter your name.';
-    badField = name;
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-    message = 'Please enter a valid email address.';
-    badField = email;
-  } else if (password.value.length < MIN_PASSWORD_LENGTH) {
-    message = 'Password must be longer than 8 characters.';
-    badField = password;
-  } else if (confirm.value !== password.value) {
-    message = 'Passwords do not match.';
-    badField = confirm;
-  }
+    var message = '';
+    var badField = null;
 
-  if (badField) {
-    signupError.textContent = message;
-    badField.classList.add('invalid');
-    badField.focus();
-    return;
-  }
+    if (name.value.trim() === '') {
+      message = 'Please enter your name.';
+      badField = name;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      message = 'Please enter a valid email address.';
+      badField = email;
+    } else if (password.value.length < MIN_PASSWORD_LENGTH) {
+      message = 'Password must be longer than 8 characters.';
+      badField = password;
+    } else if (confirm.value !== password.value) {
+      message = 'Passwords do not match.';
+      badField = confirm;
+    }
 
-  signupForm.reset();
-  closeSignup();
-});
+    if (badField) {
+      signupError.textContent = message;
+      badField.classList.add('invalid');
+      badField.focus();
+      return;
+    }
 
-setTimeout(openSignup, 2600);
+    signupForm.reset();
+    closeSignup();
+  });
+
+  setTimeout(openSignup, 2600);
+}
+// Timothy's signup work ends here
