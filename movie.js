@@ -570,3 +570,50 @@ if (trendingGrid) {
 }
 
 displayMovies(movies);
+
+// Timothy work starts here
+// https://www.w3schools.com/js/js_timing.asp
+// https://www.w3schools.com/js/js_validation.asp
+// https://www.w3schools.com/js/js_htmldom_eventlistener.asp
+
+var signupOverlay = document.getElementById('signup-overlay');
+var signupForm = document.getElementById('signupForm');
+var signupError = document.getElementById('signup-error');
+
+function openSignup() {
+    signupOverlay.hidden = false;
+}
+
+function closeSignup() {
+    signupOverlay.hidden = true;
+}
+
+document.getElementById('signup-close').addEventListener('click', closeSignup);
+
+signupForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var name = document.getElementById('signupName');
+    var email = document.getElementById('signupEmail');
+    var password = document.getElementById('signupPassword');
+    var confirm = document.getElementById('signupConfirm');
+
+    if (name.value.trim() === '') {
+        signupError.textContent = 'Please enter your name.';
+    } else if (email.value === '' || !email.checkValidity()) {
+        signupError.textContent = 'Please enter a valid email.';
+    } else if (password.value.length < 8) {
+        signupError.textContent = 'Password must be at least 8 characters.';
+    } else if (password.value !== confirm.value) {
+        signupError.textContent = 'Passwords do not match.';
+    } else {
+        alert('Signup successful!');
+        signupForm.reset();
+        signupError.textContent = '';
+        closeSignup();
+    }
+});
+
+setTimeout(openSignup, 2700);
+
+// Timothy work ends here
